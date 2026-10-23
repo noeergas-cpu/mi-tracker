@@ -106,7 +106,11 @@
     box-shadow:0 0 0 3px var(--accent-dim)}
   input[type=number]{font-family:var(--mono)}
   input::placeholder{color:var(--muted)}
-  label{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  button,summary{touch-action:manipulation}
+  .x:focus-visible,.daycell:focus-visible,.chip:focus-visible,.ft-sel:focus-visible,
+  .rutina-btn:focus-visible,.rutina-slot:focus-visible,summary:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px}
+  label,.label-like{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
     color:var(--muted);display:block;margin-bottom:5px}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -185,15 +189,19 @@
   .ej-head .name{font-weight:700;font-size:.95rem;letter-spacing:-.01em}
   .ej-ton{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);font-weight:600}
   .lastinfo{font-size:.68rem;color:var(--muted);margin:0 0 9px;line-height:1.5}
-  .serie{display:flex;gap:6px;align-items:center;margin-bottom:6px}
-  .serie .n{font-family:var(--mono);font-size:.7rem;color:var(--muted);width:16px;flex:none}
+  .serie{display:grid;grid-template-columns:16px minmax(0,1fr) auto minmax(0,1fr) 64px 44px;
+    gap:2px 6px;align-items:center;margin-bottom:6px}
+  .serie.inten{grid-template-columns:16px minmax(0,1fr) auto minmax(0,1fr) 44px}
+  .serie .n{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
   .serie input{padding:8px;font-size:.9rem}
-  .serie .eq{font-family:var(--mono);font-size:.7rem;color:var(--muted);width:66px;
-    text-align:right;flex:none}
-  .rpe-sel{width:64px;flex:none;padding:7px 4px;font-size:.76rem;
+  .serie .eq{grid-row:2;grid-column:2/-1;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .serie .eq:empty{display:none}
+  .rpe-sel{width:64px;padding:7px 4px;font-size:.76rem;
     font-family:var(--mono);text-align:center}
   .x{background:none;border:none;color:var(--muted);font-size:.95rem;cursor:pointer;
-    padding:3px 5px;flex:none;border-radius:5px;transition:color .12s,background .12s}
+    padding:0;flex:none;border-radius:var(--r-sm);transition:color .12s,background .12s;
+    min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit}
   .x:hover{color:var(--text);background:var(--s2)}
 
   .score{background:var(--s1);border:1px solid var(--line);
@@ -230,8 +238,8 @@
   .inten-head .tit{font-size:.62rem;font-weight:700;letter-spacing:.12em;
     text-transform:uppercase;color:var(--warn);flex:1}
 
-  .weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-  .daycell{aspect-ratio:1;border-radius:var(--r-sm);background:var(--s2);
+  .weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+  .daycell{aspect-ratio:1;min-width:0;padding:0;font-family:inherit;border-radius:var(--r-sm);background:var(--s2);
     border:1px solid var(--line-soft);display:flex;flex-direction:column;
     align-items:center;justify-content:center;font-size:.58rem;color:var(--muted);
     cursor:pointer;user-select:none;transition:border-color .15s}
@@ -248,11 +256,15 @@
   svg.chart{width:100%;height:118px;display:block;margin-top:8px}
   .empty{font-size:.79rem;color:var(--muted);text-align:center;padding:16px 8px;line-height:1.5}
 
-  .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+  .toast{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
     background:var(--s3);border:1px solid var(--line);color:var(--text);
     font-size:.8rem;font-weight:600;padding:10px 16px;border-radius:22px;z-index:20;
     opacity:0;transition:opacity .22s;pointer-events:none;max-width:88%;text-align:center}
   .toast.show{opacity:1}
+  .toast.undo{display:flex;align-items:center;gap:12px;width:max-content}
+  .toast.undo.show{pointer-events:auto}
+  .toast button{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;
+    cursor:pointer;min-height:36px;padding:0 4px}
   .modal-ov{position:fixed;inset:0;background:rgba(8,10,14,.72);display:flex;
     align-items:center;justify-content:center;z-index:50;padding:20px;
     animation:rise .15s ease;backdrop-filter:blur(3px)}
@@ -270,16 +282,19 @@
   .chip{display:flex;justify-content:space-between;align-items:center;background:var(--s2);
     border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:9px 11px;
     margin-bottom:6px;font-size:.86rem}
+  button.chip{width:100%;text-align:left;color:var(--text);font-family:inherit;cursor:pointer}
+  button.chip[aria-checked=true]{border-color:var(--accent)}
 
   .fotos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
   .foto-thumb{position:relative;aspect-ratio:3/4;border-radius:var(--r-sm);overflow:hidden;
     border:1px solid var(--line);cursor:pointer;background:var(--s2)}
   .foto-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ft-sel{display:block;width:100%;height:100%;padding:0;border:none;background:none;cursor:pointer}
   .foto-thumb.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-dim)}
   .ft-label{position:absolute;left:0;right:0;bottom:0;background:rgba(8,10,14,.78);
     font-size:.56rem;padding:3px 5px;color:#fff;font-family:var(--mono)}
   .ft-x{position:absolute;top:3px;right:3px;background:rgba(8,10,14,.7);border:none;
-    color:#fff;border-radius:5px;font-size:.7rem;padding:2px 6px;cursor:pointer}
+    color:#fff;border-radius:var(--r-sm);font-size:.78rem;min-width:36px;min-height:36px;cursor:pointer}
 
   .timer-disp{font-family:var(--mono);font-weight:700;font-size:1.05rem;min-width:58px;
     text-align:center;color:var(--accent);align-self:center}
@@ -301,7 +316,7 @@
 <body>
 
 <header>
-  <span class="mark"></span>
+  <span class="mark" aria-hidden="true"></span>
   <h1>Mi Tracker</h1>
   <span class="date" id="hoy-label"></span>
 </header>
@@ -330,7 +345,7 @@
         <input type="number" id="blq-semanas" inputmode="numeric" min="1" max="24" value="8" style="margin-bottom:9px">
         <label for="blq-pasos">Pasos diarios objetivo</label>
         <input type="number" id="blq-pasos" inputmode="numeric" min="0" max="60000" step="500" placeholder="Ej: 10000" style="margin-bottom:12px">
-        <label>Qué toca cada día</label>
+        <span class="label-like">Qué toca cada día</span>
         <div id="blq-dias" style="margin-bottom:12px"></div>
         <div class="row">
           <button class="btn primary block" onclick="guardarBloque()">Guardar bloque</button>
@@ -349,12 +364,12 @@
       <div id="rutinas-lista"></div>
       <div id="editor-rutina" style="display:none;margin-top:10px">
         <label for="rut-nombre">Nombre de la rutina</label>
-        <input id="rut-nombre" placeholder="Ej: Empuje, Tirón, Pierna A..." style="margin-bottom:8px">
-        <label>Ejercicios (en orden)</label>
+        <input id="rut-nombre" placeholder="Ej: Empuje, Tirón, Pierna A…" style="margin-bottom:8px">
+        <span class="label-like">Ejercicios (en orden)</span>
         <div id="rut-ejercicios" style="margin-bottom:8px"></div>
-        <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px">
+        <div style="background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px">
           <label for="rut-ej-nuevo">Nuevo ejercicio</label>
-          <input id="rut-ej-nuevo" list="ej-sugerencias" placeholder="Ej: Press banca" style="margin-bottom:8px"
+          <input id="rut-ej-nuevo" list="ej-sugerencias" autocomplete="off" placeholder="Ej: Press banca" style="margin-bottom:8px"
                onkeydown="if(event.key==='Enter'){event.preventDefault();rutAddEj()}">
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
             <div>
@@ -412,16 +427,16 @@
         <button class="btn ghost small" onclick="startTimer(90)">1:30</button>
         <button class="btn ghost small" onclick="startTimer(120)">2:00</button>
         <button class="btn ghost small" onclick="startTimer(180)">3:00</button>
-        <div class="timer-disp" id="timer-disp">–:––</div>
-        <button class="x" onclick="stopTimer()" title="Detener">✕</button>
+        <div class="timer-disp" id="timer-disp" role="timer" aria-label="Tiempo de descanso">–:––</div>
+        <button class="x" onclick="stopTimer()" title="Detener" aria-label="Detener temporizador">✕</button>
       </div>
       <details>
         <summary>Calculadora de discos</summary>
         <div class="row" style="margin-top:8px">
           <div><label for="disc-obj">Peso total</label>
-            <input type="number" id="disc-obj" step="2.5" min="0" placeholder="100"></div>
+            <input type="number" id="disc-obj" inputmode="decimal" step="2.5" min="0" placeholder="100"></div>
           <div><label for="disc-barra">Barra</label>
-            <input type="number" id="disc-barra" step="2.5" min="0" value="20"></div>
+            <input type="number" id="disc-barra" inputmode="decimal" step="2.5" min="0" value="20"></div>
           <button class="btn ghost small" style="height:38px" onclick="calcDiscos()">Calcular</button>
         </div>
         <div class="sub" id="disc-res" style="margin-top:6px"></div>
@@ -440,19 +455,19 @@
       <div class="row" style="margin-bottom:10px">
         <div>
           <label for="ej-nombre">Agregar ejercicio extra</label>
-          <input id="ej-nombre" list="ej-sugerencias" placeholder="Ej: Face pull">
+          <input id="ej-nombre" list="ej-sugerencias" autocomplete="off" placeholder="Ej: Face pull">
         </div>
         <button class="btn ghost small" style="height:38px" onclick="addEjercicio()">+ Añadir</button>
       </div>
       <div class="row" style="margin-bottom:10px">
         <div>
-          <label>RPE promedio</label>
-          <div id="rpe-prom" style="font-family:var(--num-font);font-size:1.35rem;font-weight:700;padding:6px 0">–</div>
+          <span class="label-like">RPE promedio</span>
+          <div id="rpe-prom" style="font-family:var(--mono);font-size:1.35rem;font-weight:700;padding:6px 0">–</div>
           <input type="hidden" id="ses-rpe">
         </div>
         <div style="flex:2">
           <label for="ses-nota">Nota (opcional)</label>
-          <input id="ses-nota" maxlength="200" placeholder="Ej: dormí poco, hombro molesto...">
+          <input id="ses-nota" maxlength="200" placeholder="Ej: dormí poco, hombro molesto…">
         </div>
       </div>
       <div class="row">
@@ -482,7 +497,7 @@
       </div>
       <div>
         <label for="peso-kg">Peso (kg)</label>
-        <input type="number" id="peso-kg" step="0.1" min="20" max="300" placeholder="72.5">
+        <input type="number" id="peso-kg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="72.5">
       </div>
       <button class="btn primary small" style="height:38px" onclick="addPeso()">Guardar</button>
     </div>
@@ -536,7 +551,7 @@
       </div>
       <div>
         <label for="pasos-n">Pasos</label>
-        <input type="number" id="pasos-n" step="100" min="0" placeholder="8500">
+        <input type="number" id="pasos-n" inputmode="numeric" step="100" min="0" placeholder="8500">
       </div>
       <button class="btn primary small" style="height:38px" onclick="addPasos()">Guardar</button>
     </div>
@@ -587,18 +602,18 @@
     <h2>Mis metas</h2>
     <div class="row" style="margin-bottom:10px">
       <div><label for="meta-ses">Sesiones/sem</label>
-        <input type="number" id="meta-ses" min="1" max="14" placeholder="4"></div>
+        <input type="number" id="meta-ses" inputmode="numeric" min="1" max="14" placeholder="4"></div>
       <div><label for="meta-pasos">Pasos/día</label>
-        <input type="number" id="meta-pasos" min="1000" step="500" placeholder="10000"></div>
+        <input type="number" id="meta-pasos" inputmode="numeric" min="1000" step="500" placeholder="10000"></div>
       <div><label for="meta-peso">Peso obj. (kg)</label>
-        <input type="number" id="meta-peso" min="20" step="0.5" placeholder="75"></div>
+        <input type="number" id="meta-peso" inputmode="decimal" min="20" step="0.5" placeholder="75"></div>
     </div>
     <button class="btn primary block small" onclick="guardarMetas()">Guardar metas</button>
   </div>
 
   <div class="card">
     <h2>Volumen semanal · series por grupo</h2>
-    <div id="volumen-lista" class="empty">Cargando...</div>
+    <div id="volumen-lista" class="empty">Cargando…</div>
     <div class="sub" style="margin-top:8px">Series efectivas de la semana y variación contra la anterior. La línea vertical marca el MEV (mínimo para crecer); el final de la barra, el MRV (techo recuperable).</div>
   </div>
 
@@ -614,14 +629,14 @@
 
   <div class="card">
     <h2>Progreso por rutina</h2>
-    <select id="res-rut-select" onchange="renderRutChart()" style="margin-bottom:6px"></select>
+    <select id="res-rut-select" aria-label="Rutina" onchange="renderRutChart()" style="margin-bottom:6px"></select>
     <svg class="chart" id="rut-chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
     <div id="rut-chart-info" class="sub"></div>
   </div>
 
   <div class="card">
     <h2>Progreso por ejercicio</h2>
-    <select id="res-ej-select" onchange="renderEjChart()" style="margin-bottom:6px"></select>
+    <select id="res-ej-select" aria-label="Ejercicio" onchange="renderEjChart()" style="margin-bottom:6px"></select>
     <svg class="chart" id="ej-chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
     <div id="ej-chart-info" class="sub"></div>
   </div>
@@ -661,12 +676,12 @@
       <h2><span id="liga-auth-titulo">Entrar o crear cuenta</span></h2>
       <div id="liga-auth-campos">
         <label for="liga-email">Correo</label>
-        <input type="email" id="liga-email" placeholder="tu@correo.com" style="margin-bottom:8px">
+        <input type="email" id="liga-email" name="email" autocomplete="email" spellcheck="false" placeholder="tu@correo.com" style="margin-bottom:8px">
         <label for="liga-pass">Contraseña (mínimo 6 caracteres)</label>
-        <input type="password" id="liga-pass" placeholder="••••••" style="margin-bottom:8px">
+        <input type="password" id="liga-pass" name="password" autocomplete="current-password" placeholder="••••••" style="margin-bottom:8px">
       </div>
       <label for="liga-username">Nombre de usuario (visible para tus amigos)</label>
-      <input id="liga-username" maxlength="20" placeholder="Ej: NoeGym" style="margin-bottom:10px">
+      <input id="liga-username" maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="Ej: NoeGym" style="margin-bottom:10px">
       <div class="row" id="liga-auth-botones">
         <button class="btn primary block" onclick="ligaEntrar()">Entrar</button>
         <button class="btn ghost block" onclick="ligaRegistro()">Crear cuenta</button>
@@ -675,7 +690,7 @@
       <button class="btn primary block" id="liga-btn-perfil" style="display:none" onclick="ligaCompletarPerfil()">Completar perfil</button>
       <div id="liga-recovery" style="display:none">
         <label for="liga-newpass">Nueva contraseña (mínimo 6 caracteres)</label>
-        <input type="password" id="liga-newpass" placeholder="••••••" style="margin-bottom:10px">
+        <input type="password" id="liga-newpass" autocomplete="new-password" placeholder="••••••" style="margin-bottom:10px">
         <button class="btn primary block" onclick="ligaNuevaPass()">Guardar nueva contraseña</button>
       </div>
       <div class="sub" id="liga-msg" style="margin-top:8px"></div>
@@ -688,7 +703,7 @@
       <h2>Mi perfil</h2>
       <label for="perfil-username">Nombre de usuario</label>
       <div class="row" style="margin-bottom:10px">
-        <div><input id="perfil-username" maxlength="20"></div>
+        <div><input id="perfil-username" maxlength="20" autocomplete="nickname" spellcheck="false"></div>
         <button class="btn primary small" style="height:38px" onclick="guardarUsername()">Guardar</button>
       </div>
       <div class="sub">Tu código de amigo — compártelo para que te agreguen:</div>
@@ -703,7 +718,7 @@
       <h2>Mis amigos</h2>
       <div id="amigos-lista" class="empty">Sin amigos todavía.</div>
       <div class="row" style="margin-top:10px">
-        <div><input id="liga-amigo-codigo" placeholder="Código de tu amigo" maxlength="6"
+        <div><input id="liga-amigo-codigo" placeholder="Código de tu amigo" aria-label="Código de tu amigo" autocomplete="off" spellcheck="false" maxlength="6"
              style="text-transform:uppercase"></div>
         <button class="btn primary small" style="height:38px" onclick="agregarAmigo()">Agregar</button>
       </div>
@@ -719,7 +734,7 @@
       </div>
       <label for="liga-unirse-codigo">Unirse a una liga con código</label>
       <div class="row">
-        <div><input id="liga-unirse-codigo" maxlength="6" placeholder="Código de la liga"
+        <div><input id="liga-unirse-codigo" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Código de la liga"
              style="text-transform:uppercase"></div>
         <button class="btn ghost small" style="height:38px" onclick="unirseLiga()">Unirme</button>
       </div>
@@ -727,7 +742,7 @@
 
     <div class="card">
       <h2>Respaldo en la nube</h2>
-      <div class="sub" id="nube-estado">Comprobando...</div>
+      <div class="sub" id="nube-estado">Comprobando…</div>
       <div class="row" style="margin-top:10px">
         <button class="btn primary block small" onclick="subirNube(false)">⬆️ Subir mis datos</button>
         <button class="btn ghost block small" onclick="bajarNube()">⬇️ Restaurar en este equipo</button>
@@ -758,16 +773,16 @@
 
       <div id="envio-rutinas">
         <div class="sub" style="margin-bottom:9px">Le llegan las rutinas sueltas, listas para entrenar cuando quiera. No verá calendario ni semanas.</div>
-        <label>Marca las rutinas a enviar</label>
+        <span class="label-like">Marca las rutinas a enviar</span>
         <div id="coach-mis-rutinas" style="margin-bottom:10px"></div>
-        <label>O crea rutinas solo para este envío</label>
+        <span class="label-like">O crea rutinas solo para este envío</span>
         <div id="coach-borradores" style="margin-bottom:8px"></div>
         <button class="btn ghost block small" id="btn-nuevo-borrador" onclick="abrirBorrador()" style="margin-bottom:10px">Crear rutina para enviar</button>
       </div>
 
       <div id="envio-bloque" style="display:none">
         <div class="sub" style="margin-bottom:9px">Le llegan las rutinas más el calendario, la duración y los pasos. Le aparecerá arriba la tarjeta de bloque activo con su semana y sus entrenamientos.</div>
-        <label>Marca el bloque a enviar</label>
+        <span class="label-like">Marca el bloque a enviar</span>
         <div id="coach-mis-bloques" style="margin-bottom:10px"></div>
       </div>
 
@@ -776,7 +791,7 @@
         <input id="bor-nombre" maxlength="30" placeholder="Ej: Día 1 · Empuje" style="margin-bottom:8px">
         <div id="bor-ejercicios" style="margin-bottom:8px"></div>
         <label for="bor-ej-nuevo">Ejercicio</label>
-        <input id="bor-ej-nuevo" list="ej-sugerencias" placeholder="Ej: Press banca" style="margin-bottom:8px"
+        <input id="bor-ej-nuevo" list="ej-sugerencias" autocomplete="off" placeholder="Ej: Press banca" style="margin-bottom:8px"
                onkeydown="if(event.key==='Enter'){event.preventDefault();borAddEj()}">
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
           <div><label for="bor-series">Series</label>
@@ -805,7 +820,7 @@
       <label for="coach-prog-nombre">Nombre del envío (opcional)</label>
       <input id="coach-prog-nombre" maxlength="40" placeholder="Ej: Bloque 1 · Hipertrofia" style="margin-bottom:8px">
       <label for="coach-code">Código del alumno</label>
-      <input id="coach-code" maxlength="6" placeholder="Ej: A3F7KP" style="text-transform:uppercase;margin-bottom:8px">
+      <input id="coach-code" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Ej: A3F7KP" style="text-transform:uppercase;margin-bottom:8px">
       <label for="coach-pasos">Pasos diarios para el alumno</label>
       <input type="number" id="coach-pasos" inputmode="numeric" min="0" max="60000" step="500" placeholder="Ej: 10000" style="margin-bottom:8px">
       <label for="coach-nota">Indicaciones (opcional)</label>
@@ -819,8 +834,8 @@
 
     <div class="card">
       <h2>Tabla semanal</h2>
-      <select id="liga-select" onchange="cargarTabla()" style="margin-bottom:8px"></select>
-      <div id="liga-tabla" class="empty">Cargando...</div>
+      <select id="liga-select" aria-label="Tabla de" onchange="cargarTabla()" style="margin-bottom:8px"></select>
+      <div id="liga-tabla" class="empty">Cargando…</div>
       <label for="checkin-nota" style="margin-top:12px">Nota para tu coach (opcional)</label>
       <input id="checkin-nota" maxlength="400" placeholder="Ej: dormí mal el finde, hombro molestando" style="margin-bottom:8px" onchange="S.checkinNota=this.value; save()">
       <button class="btn primary block small" onclick="ligaSync(false)">Sincronizar mi semana</button>
@@ -829,15 +844,15 @@
   </div>
 </section>
 
-<nav>
-  <button id="tab-sesion" class="active" onclick="tab('sesion')"><span class="ico">🏋️</span>Sesión<span class="bar"></span></button>
-  <button id="tab-peso" onclick="tab('peso')"><span class="ico">⚖️</span>Peso<span class="bar"></span></button>
-  <button id="tab-diario" onclick="tab('diario')"><span class="ico">👟</span>Diario<span class="bar"></span></button>
-  <button id="tab-resumen" onclick="tab('resumen')"><span class="ico">📈</span>Resumen<span class="bar"></span></button>
-  <button id="tab-liga" onclick="tab('liga')"><span class="ico">🏆</span>Liga<span class="bar"></span></button>
+<nav aria-label="Secciones">
+  <button id="tab-sesion" class="active" aria-current="page" onclick="tab('sesion')"><span class="ico" aria-hidden="true">🏋️</span>Sesión</button>
+  <button id="tab-peso" onclick="tab('peso')"><span class="ico" aria-hidden="true">⚖️</span>Peso</button>
+  <button id="tab-diario" onclick="tab('diario')"><span class="ico" aria-hidden="true">👟</span>Diario</button>
+  <button id="tab-resumen" onclick="tab('resumen')"><span class="ico" aria-hidden="true">📈</span>Resumen</button>
+  <button id="tab-liga" onclick="tab('liga')"><span class="ico" aria-hidden="true">🏆</span>Liga</button>
 </nav>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ================= ESTADO Y ALMACENAMIENTO ================= */
@@ -865,20 +880,24 @@ async function load() {
       S = Object.assign(S, JSON.parse(raw));
       if (!S.routines) S.routines = [];
       if (!S.blocks) S.blocks = [];
-      // migración: rutinas antiguas guardaban solo nombres de ejercicios
-      S.routines = S.routines.map(r => ({ ...r,
-        exercises: r.exercises.map(e => {
-          const o = typeof e === 'string' ? { name: e, sets: 3 } : { ...e };
-          if(o.min==null) o.min = 8;
-          if(o.max==null) o.max = 12;
-          return o;
-        }) }));
+      S.routines = normalizarRutinas(S.routines);
     } catch (e) {}
   }
   ensureAnchor();
   renderAll();
   await loadDraft();
   initLiga();
+}
+/* migración: rutinas antiguas guardaban solo nombres de ejercicios o no
+   tenían rango de reps. Se usa al cargar, al importar y al restaurar de la nube. */
+function normalizarRutinas(rutinas){
+  return (rutinas||[]).map(r => ({ ...r,
+    exercises: (r.exercises||[]).map(e => {
+      const o = typeof e === 'string' ? { name: e, sets: 3 } : { ...e };
+      if(o.min==null) o.min = 8;
+      if(o.max==null) o.max = 12;
+      return o;
+    }) }));
 }
 async function save() {
   ensureAnchor();
@@ -936,12 +955,25 @@ function weekLabel(wk){
 }
 function fechaCorta(iso){ const d=parseISO(iso); return d.getDate()+'/'+(d.getMonth()+1); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg;
-  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+let toastTimer=null;
+/* toast(msg) informa; toast(msg, onUndo) muestra además "Deshacer" durante 5 s */
+function toast(msg, onUndo){
+  const t=document.getElementById('toast');
+  clearTimeout(toastTimer);
+  t.textContent=msg;
+  t.classList.toggle('undo', !!onUndo);
+  if(onUndo){
+    const b=document.createElement('button'); b.textContent='Deshacer';
+    b.onclick=()=>{ clearTimeout(toastTimer); t.classList.remove('show'); onUndo(); };
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'), onUndo? 5000:2200);
+}
 /* Confirmación propia (window.confirm está bloqueado en algunos entornos) */
 function confirmar(msg, onOk){
   const ov=document.createElement('div'); ov.className='modal-ov';
-  ov.innerHTML=`<div class="modal"><p>${msg}</p>
+  ov.innerHTML=`<div class="modal" role="alertdialog" aria-modal="true"><p>${msg}</p>
     <div class="row" style="margin-top:14px">
       <button class="btn primary block" id="m-ok">Sí, continuar</button>
       <button class="btn ghost block" id="m-no">Cancelar</button>
@@ -950,14 +982,17 @@ function confirmar(msg, onOk){
   ov.querySelector('#m-ok').onclick=()=>{ ov.remove(); onOk(); };
   ov.querySelector('#m-no').onclick=()=>ov.remove();
   ov.addEventListener('click',e=>{ if(e.target===ov) ov.remove(); });
+  ov.addEventListener('keydown',e=>{ if(e.key==='Escape') ov.remove(); });
+  ov.querySelector('#m-no').focus();
 }
 
 /* ================= TABS ================= */
 function tab(name){
   document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>{ b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.getElementById('sec-'+name).classList.add('show');
-  document.getElementById('tab-'+name).classList.add('active');
+  const tb=document.getElementById('tab-'+name);
+  tb.classList.add('active'); tb.setAttribute('aria-current','page');
   if(name==='resumen') renderResumen();
   if(name==='liga') renderLiga();
 }
@@ -1024,7 +1059,7 @@ function renderDiasBloque(){
   document.getElementById('blq-dias').innerHTML=DIAS_CORTO.map((d,i)=>`
     <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
       <span style="width:38px;font-size:.74rem;color:var(--muted);font-weight:700;flex:none">${d}</span>
-      <select onchange="editB.days[${i}]=this.value" style="flex:1">
+      <select onchange="editB.days[${i}]=this.value" style="flex:1" aria-label="Rutina del ${d}">
         <option value="">Descanso</option>
         ${S.routines.map(r=>`<option value="${r.id}" ${String(editB.days[i])===String(r.id)?'selected':''}>${esc(r.name)}</option>`).join('')}
       </select>
@@ -1134,8 +1169,8 @@ function renderBloques(){
           ${act? '<span class="badge" style="margin-left:6px">Activo</span>':''}
           <div class="sub" style="margin-top:2px">${bl.weeks} semanas · desde ${fechaCorta(bl.start)}</div>
         </span>
-        <button class="x" onclick="editarBloque(${bl.id})" title="Editar">✎</button>
-        <button class="x" onclick="borrarBloque(${bl.id})" title="Eliminar">✕</button>
+        <button class="x" onclick="editarBloque(${bl.id})" title="Editar" aria-label="Editar bloque ${esc(bl.name)}">✎</button>
+        <button class="x" onclick="borrarBloque(${bl.id})" title="Eliminar" aria-label="Eliminar bloque ${esc(bl.name)}">✕</button>
       </div>
       ${filas? `<details style="margin-top:6px"><summary>Semanas</summary>${filas}</details>`:''}
     </div>`;
@@ -1154,7 +1189,7 @@ function renderRutinas(){
     return `<button class="rutina-btn" onclick="empezarSesion(${r.id})">
       <div class="rn">${esc(r.name)}</div>
       <div class="ri">${r.exercises.length} ejercicios${ult? ' · últ: '+fechaCorta(ult.date):''}</div>
-      <div class="ri" class="go">▶ Empezar entrenamiento</div>
+      <div class="go">▶ Empezar entrenamiento</div>
     </button>`;
   }).join('');
   html+=`<button class="rutina-slot" onclick="nuevaRutina()">+ nueva rutina</button>`;
@@ -1167,8 +1202,8 @@ function renderRutinas(){
         <span><strong>${esc(r.name)}</strong>
         <span style="color:var(--muted);font-size:.75rem"> · ${r.exercises.map(e=>esc(e.name)+' '+e.sets+'×'+(e.min||8)+'-'+(e.max||12)+(e.inten? ' +'+e.inten:'')).join(', ')}</span></span>
         <span style="flex:none">
-          <button class="x" onclick="editarRutina(${r.id})" title="Editar">✎</button>
-          <button class="x" onclick="borrarRutina(${r.id})" title="Eliminar">✕</button>
+          <button class="x" onclick="editarRutina(${r.id})" title="Editar" aria-label="Editar rutina ${esc(r.name)}">✎</button>
+          <button class="x" onclick="borrarRutina(${r.id})" title="Eliminar" aria-label="Eliminar rutina ${esc(r.name)}">✕</button>
         </span></div>`).join('')
     : '<div class="empty">Crea tus rutinas y quedarán guardadas para siempre.</div>';
 }
@@ -1198,43 +1233,43 @@ function renderRutEjs(){
   const n=editR.exercises.length;
   document.getElementById('rut-ejercicios').innerHTML =
     editR.exercises.map((e,i)=>`
-    <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px">
+    <div style="background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
-        <span style="font-family:var(--num-font);color:var(--muted);font-size:.8rem;flex:none">${i+1}</span>
-        <input value="${esc(e.name)}" list="ej-sugerencias" style="flex:1;font-weight:700"
-               onchange="setRutNombre(${i},this.value)">
-        <button class="x" onclick="moverRutEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir">↑</button>
-        <button class="x" onclick="moverRutEj(${i},1)" ${i===n-1?'disabled style="opacity:.25"':''} title="Bajar">↓</button>
-        <button class="x" onclick="rutRmEj(${i})" title="Eliminar">✕</button>
+        <span style="font-family:var(--mono);color:var(--muted);font-size:.8rem;flex:none">${i+1}</span>
+        <input value="${esc(e.name)}" list="ej-sugerencias" style="flex:1;font-weight:700" autocomplete="off"
+               aria-label="Ejercicio ${i+1}" onchange="setRutNombre(${i},this.value)">
+        <button class="x" onclick="moverRutEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir" aria-label="Subir ${esc(e.name)}">↑</button>
+        <button class="x" onclick="moverRutEj(${i},1)" ${i===n-1?'disabled style="opacity:.25"':''} title="Bajar" aria-label="Bajar ${esc(e.name)}">↓</button>
+        <button class="x" onclick="rutRmEj(${i})" title="Eliminar" aria-label="Quitar ${esc(e.name)} de la rutina">✕</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
         <div>
           <label>Series</label>
-          <input type="number" inputmode="numeric" min="1" max="10" value="${e.sets}"
+          <input type="number" inputmode="numeric" min="1" max="10" value="${e.sets}" aria-label="Series de ${esc(e.name)}"
                  onchange="setRutNum(${i},'sets',this.value,1,10)">
         </div>
         <div>
           <label>Reps mín</label>
-          <input type="number" inputmode="numeric" min="1" max="50" value="${e.min||8}"
+          <input type="number" inputmode="numeric" min="1" max="50" value="${e.min||8}" aria-label="Reps mínimas de ${esc(e.name)}"
                  onchange="setRutNum(${i},'min',this.value,1,50)">
         </div>
         <div>
           <label>Reps máx</label>
-          <input type="number" inputmode="numeric" min="1" max="50" value="${e.max||12}"
+          <input type="number" inputmode="numeric" min="1" max="50" value="${e.max||12}" aria-label="Reps máximas de ${esc(e.name)}"
                  onchange="setRutNum(${i},'max',this.value,1,50)">
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div>
           <label>Grupo muscular</label>
-          <select onchange="editR.exercises[${i}].musc=this.value">
+          <select onchange="editR.exercises[${i}].musc=this.value" aria-label="Grupo muscular de ${esc(e.name)}">
             <option value="">Auto (${MUSC_NOMBRE[adivinarMusculo(e.name)]||'sin detectar'})</option>
             ${MUSCULOS.map(([k,n])=>`<option value="${k}" ${e.musc===k?'selected':''}>${n}</option>`).join('')}
           </select>
         </div>
         <div>
           <label>Intensificador</label>
-          <select onchange="editR.exercises[${i}].inten=this.value">${opcionesInten(e.inten)}</select>
+          <select onchange="editR.exercises[${i}].inten=this.value" aria-label="Intensificador de ${esc(e.name)}">${opcionesInten(e.inten)}</select>
         </div>
       </div>
     </div>`).join('')
@@ -1425,8 +1460,18 @@ function addEjercicio(){
   renderDraft();
 }
 function addSerie(i){ draft[i].sets.push({kg:'',reps:'',rpe:''}); renderDraft(); }
-function rmSerie(i,j){ draft[i].sets.splice(j,1); if(!draft[i].sets.length) draft.splice(i,1); renderDraft(); }
-function rmEjercicio(i){ draft.splice(i,1); renderDraft(); }
+/* Borrar a mitad del entrenamiento es fácil con dedos sudados: se puede deshacer */
+function conDeshacer(msg, cambio){
+  const antes=JSON.parse(JSON.stringify(draft));
+  cambio(); renderDraft();
+  toast(msg, ()=>{ draft=antes; renderDraft(); });
+}
+function rmSerie(i,j){
+  conDeshacer('Serie '+(j+1)+' eliminada', ()=>{
+    draft[i].sets.splice(j,1); if(!draft[i].sets.length) draft.splice(i,1);
+  });
+}
+function rmEjercicio(i){ conDeshacer(draft[i].name+' eliminado', ()=>draft.splice(i,1)); }
 function moverEj(i, dir){
   const j=i+dir;
   if(j<0 || j>=draft.length) return;
@@ -1489,19 +1534,19 @@ function bloqueInten(e,i){
   if(e.inten){
     const conDescanso=usaDescanso(tipo);
     cuerpo=e.inten.items.map((it,k)=>`
-      <div class="serie">
+      <div class="serie inten">
         <span class="n">${k+1}</span>
         ${conDescanso
-          ? `<input type="number" placeholder="seg" step="5" min="0" value="${it.rest}"
-                 oninput="setIntenVal(${i},${k},'rest',this.value)">
+          ? `<input type="number" inputmode="numeric" placeholder="seg" step="5" min="0" value="${it.rest}"
+                 aria-label="Descanso ${k+1} en segundos" oninput="setIntenVal(${i},${k},'rest',this.value)">
              <span style="color:var(--muted);font-size:.72rem">desc</span>`
-          : `<input type="number" placeholder="kg" step="0.5" min="0" value="${it.kg}"
-                 oninput="setIntenVal(${i},${k},'kg',this.value)">
-             <span style="color:var(--muted)">×</span>`}
-        <input type="number" placeholder="reps" step="1" min="0" value="${it.reps}"
-               oninput="setIntenVal(${i},${k},'reps',this.value)">
+          : `<input type="number" inputmode="decimal" placeholder="kg" step="0.5" min="0" value="${it.kg}"
+                 aria-label="Kg caída ${k+1}" oninput="setIntenVal(${i},${k},'kg',this.value)">
+             <span style="color:var(--muted)" aria-hidden="true">×</span>`}
+        <input type="number" inputmode="numeric" placeholder="reps" step="1" min="0" value="${it.reps}"
+               aria-label="Reps ${conDescanso? 'mini-serie':'caída'} ${k+1}" oninput="setIntenVal(${i},${k},'reps',this.value)">
         <span class="eq" id="ieq-${i}-${k}"></span>
-        <button class="x" onclick="rmIntenItem(${i},${k})" title="Eliminar">✕</button>
+        <button class="x" onclick="rmIntenItem(${i},${k})" title="Eliminar" aria-label="Eliminar ${conDescanso? 'mini-serie':'caída'} ${k+1}">✕</button>
       </div>`).join('')
       + `<button class="btn ghost small" onclick="addIntenItem(${i})">+ ${conDescanso? 'mini-serie':'caída'}</button>`;
   }
@@ -1509,7 +1554,7 @@ function bloqueInten(e,i){
     <div class="inten-head">
       <span class="tit">⚡ Intensificador</span>
       <select id="inten-tipo-${i}" style="width:130px;padding:5px 6px;font-size:.75rem"
-              onchange="setInten(${i})">${opcionesInten(tipo)}</select>
+              aria-label="Intensificador de ${esc(e.name)}" onchange="setInten(${i})">${opcionesInten(tipo)}</select>
     </div>
     ${cuerpo}
     ${e.inten&&usaDescanso(tipo)? '<div class="sub" style="margin-top:4px">Usa el peso de tu última serie; anota el descanso en segundos y las reps logradas.</div>':''}
@@ -1527,18 +1572,18 @@ function renderDraft(rebuild=true){
         return `
         <div class="serie">
           <span class="n">${j+1}</span>
-          <input type="number" placeholder="${prev? prev.kg:'kg'}" step="0.5" min="0" value="${s.kg}"
-                 oninput="setVal(${i},${j},'kg',this.value)">
-          <span style="color:var(--muted)">×</span>
-          <input type="number" placeholder="${prev? prev.reps:'reps'}" step="1" min="0" value="${s.reps}"
-                 oninput="setVal(${i},${j},'reps',this.value)">
-          <select class="rpe-sel" onchange="setVal(${i},${j},'rpe',this.value)" title="RPE de esta serie">
+          <input type="number" inputmode="decimal" placeholder="${prev? prev.kg:'kg'}" step="0.5" min="0" value="${s.kg}"
+                 aria-label="Kg serie ${j+1}" oninput="setVal(${i},${j},'kg',this.value)">
+          <span style="color:var(--muted)" aria-hidden="true">×</span>
+          <input type="number" inputmode="numeric" placeholder="${prev? prev.reps:'reps'}" step="1" min="0" value="${s.reps}"
+                 aria-label="Reps serie ${j+1}" oninput="setVal(${i},${j},'reps',this.value)">
+          <select class="rpe-sel" onchange="setVal(${i},${j},'rpe',this.value)" title="RPE de esta serie" aria-label="RPE serie ${j+1}">
             <option value="">RPE</option>
             ${[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>
               `<option value="${v}" ${String(s.rpe)===String(v)?'selected':''}>${v}</option>`).join('')}
           </select>
           <span class="eq" id="eq-${i}-${j}"></span>
-          <button class="x" onclick="rmSerie(${i},${j})" title="Eliminar serie">✕</button>
+          <button class="x" onclick="rmSerie(${i},${j})" title="Eliminar serie" aria-label="Eliminar serie ${j+1} de ${esc(e.name)}">✕</button>
         </div>`;
       }).join('');
       const rango=`<span class="rango-badge">objetivo ${e.min||8}-${e.max||12} reps</span>`;
@@ -1554,9 +1599,9 @@ function renderDraft(rebuild=true){
           <span class="name">${esc(e.name)}</span>
           <span style="display:flex;gap:2px;align-items:center">
             <span class="ej-ton" id="ejton-${i}" style="margin-right:4px"></span>
-            <button class="x" onclick="moverEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir">↑</button>
-            <button class="x" onclick="moverEj(${i},1)" ${i===draft.length-1?'disabled style="opacity:.25"':''} title="Bajar">↓</button>
-            <button class="x" onclick="rmEjercicio(${i})" title="Eliminar ejercicio">✕</button>
+            <button class="x" onclick="moverEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir" aria-label="Subir ${esc(e.name)}">↑</button>
+            <button class="x" onclick="moverEj(${i},1)" ${i===draft.length-1?'disabled style="opacity:.25"':''} title="Bajar" aria-label="Bajar ${esc(e.name)}">↓</button>
+            <button class="x" onclick="rmEjercicio(${i})" title="Eliminar ejercicio" aria-label="Eliminar ${esc(e.name)}">✕</button>
           </span>
         </div>
         ${lastLine}
@@ -1685,7 +1730,7 @@ function statsSets(sets){
   const rpes=sets.filter(s=>s.rpe).map(s=>s.rpe);
   return {
     ton: sets.reduce((a,s)=>a+s.kg*s.reps,0),
-    maxKg: Math.max(...sets.map(s=>s.kg)),
+    maxKg: sets.length? Math.max(...sets.map(s=>s.kg)) : 0,
     reps: sets.reduce((a,s)=>a+s.reps,0),
     rpe: rpes.length? rpes.reduce((a,b)=>a+b,0)/rpes.length : null
   };
@@ -1791,7 +1836,7 @@ function renderSesiones(){
   cont.innerHTML=[...S.sessions].reverse().slice(0,15).map(s=>`
     <details>
       <summary>${fechaCorta(s.date)} ${s.routineName? '<span class="badge">'+esc(s.routineName)+'</span>':''}
-        · <span style="font-family:var(--num-font)">${fmt(s.total)} kg</span>${s.dur? ' <span style="color:var(--muted)">· '+s.dur+' min</span>':''}</summary>
+        · <span style="font-family:var(--mono)">${fmt(s.total)} kg</span>${s.dur? ' <span style="color:var(--muted)">· '+s.dur+' min</span>':''}</summary>
       ${s.rpe||s.nota? `<div class="sub" style="margin:4px 0 6px">${s.rpe? 'RPE '+s.rpe:''}${s.rpe&&s.nota? ' · ':''}${s.nota? esc(s.nota):''}</div>`:''}
       ${s.exercises.map(e=>{
         const t=tonEjGuardado(e);
@@ -1847,7 +1892,11 @@ function renderPeso(){
   const dEl=document.getElementById('peso-delta');
   if(actual&&prev){
     const d=actual.avg-prev.avg;
-    dEl.innerHTML=`<span class="delta ${d<0?'up':(d>0?'down':'flat')}" style="font-size:1.6rem">
+    // verde = va hacia tu meta. Sin meta, se asume que buscas bajar
+    const meta=S.goals&&S.goals.peso;
+    const quiereSubir = meta? meta>prev.avg : false;
+    const bueno = quiereSubir? d>0 : d<0;
+    dEl.innerHTML=`<span class="delta ${d===0?'flat':(bueno?'up':'down')}" style="font-size:1.6rem">
       ${d>0?'+':''}${fmt1(d)} kg</span>`;
   } else dEl.textContent='–';
 
@@ -1862,10 +1911,19 @@ function renderPeso(){
     lista.className='';
     lista.innerHTML=[...S.bodyweight].reverse().slice(0,14).map(p=>
       `<div class="list-item"><span class="l">${fechaCorta(p.date)}</span>
-       <span class="r">${fmt1(p.kg)} kg <button class="x" onclick="borrarPeso('${p.date}')">✕</button></span></div>`).join('');
+       <span class="r">${fmt1(p.kg)} kg <button class="x" onclick="borrarPeso('${p.date}')" title="Borrar" aria-label="Borrar peso del ${fechaCorta(p.date)}">✕</button></span></div>`).join('');
   } else { lista.className='empty'; lista.textContent='Sin registros todavía.'; }
 }
-function borrarPeso(fecha){ S.bodyweight=S.bodyweight.filter(p=>p.date!==fecha); save(); renderPeso(); }
+function borrarPeso(fecha){
+  const quitado=S.bodyweight.find(p=>p.date===fecha);
+  if(!quitado) return;
+  S.bodyweight=S.bodyweight.filter(p=>p.date!==fecha); save(); renderPeso();
+  toast('Peso del '+fechaCorta(fecha)+' borrado', ()=>{
+    S.bodyweight.push(quitado);
+    S.bodyweight.sort((a,b)=>a.date.localeCompare(b.date));
+    save(); renderPeso();
+  });
+}
 
 /* ================= PASOS + ADHERENCIA ================= */
 function addPasos(){
@@ -1897,7 +1955,7 @@ function abrirAdh(fecha){
   const actual=adhValor(fecha);
   const d=parseISO(fecha);
   const ov=document.createElement('div'); ov.className='modal-ov';
-  ov.innerHTML=`<div class="modal">
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Adherencia del día">
     <p style="margin-bottom:4px"><strong>${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]} ${d.getDate()}</strong></p>
     <p class="sub" style="margin:0 0 12px">¿Qué tanto cumpliste el plan ese día? 1 es casi nada, 10 es completo.</p>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
@@ -1908,9 +1966,13 @@ function abrirAdh(fecha){
   </div>`;
   document.body.appendChild(ov);
   ov.querySelectorAll('button[data-v]').forEach(b=>{
-    b.onclick=()=>{ const v=b.getAttribute('data-v'); ov.remove(); fijarAdh(fecha, v===''? null : Number(v)); };
+    b.onclick=()=>{ const v=b.getAttribute('data-v'); ov.remove(); fijarAdh(fecha, v===''? null : Number(v));
+      // la semana se vuelve a pintar: devolver el foco al mismo día
+      document.querySelector(`#adh-grid [data-date="${fecha}"]`)?.focus(); };
   });
   ov.addEventListener('click',e=>{ if(e.target===ov) ov.remove(); });
+  ov.addEventListener('keydown',e=>{ if(e.key==='Escape') ov.remove(); });
+  (ov.querySelector('.btn.primary')||ov.querySelector('button[data-v]')).focus();
 }
 function adhSemana(wk){
   const vals=weekDays(wk).map(adhValor).filter(v=>v!==null);
@@ -1949,6 +2011,7 @@ function renderDiario(){
     : 'Califica tus días abajo';
 
   const nombres=['D','L','M','X','J','V','S'];
+  const nombresLargos=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   const hoy=hoyISO();
   document.getElementById('adh-grid').innerHTML = weekDays(wkNow).map(d=>{
     const v=adhValor(d);
@@ -1956,11 +2019,12 @@ function renderDiario(){
     const op = v==null? 0 : 0.10+(v/10)*0.30;
     const borde = v==null? 'var(--line-soft)'
       : (v>=8? 'var(--up)' : (v>=5? 'var(--accent)' : 'var(--warn)'));
-    return `<div class="daycell ${d===hoy?'today':''}" onclick="abrirAdh('${d}')"
+    return `<button class="daycell ${d===hoy?'today':''}" onclick="abrirAdh('${d}')" data-date="${d}"
+      aria-label="${nombresLargos[fecha.getDay()]} ${fecha.getDate()}: ${v==null? 'sin calificar':v+' de 10'}"
       style="background:rgba(76,141,255,${op});border-color:${borde}">
-      <span class="d">${nombres[fecha.getDay()]}</span><span>${fecha.getDate()}</span>
-      <span class="mark num" style="font-size:.78rem;font-weight:700;color:${
-        v==null? 'var(--muted)':'var(--text)'}">${v==null? '·':v}</span></div>`;
+      <span class="d" aria-hidden="true">${nombres[fecha.getDay()]}</span><span aria-hidden="true">${fecha.getDate()}</span>
+      <span class="mark num" aria-hidden="true" style="font-size:.78rem;font-weight:700;color:${
+        v==null? 'var(--muted)':'var(--text)'}">${v==null? '·':v}</span></button>`;
   }).join('');
 
   const semanas=new Set([...stepsProms.map(p=>p.week), ...Object.keys(S.adherence).map(weekKey)]);
@@ -2173,7 +2237,7 @@ function guardarMetas(){
 }
 function barraMeta(lbl, v, max){
   const pct=Math.min(100, Math.round(v/max*100));
-  return `<div class="sub" style="margin-top:6px">${lbl}: <span style="font-family:var(--num-font)">${fmt(v)} / ${fmt(max)}</span></div>
+  return `<div class="sub" style="margin-top:6px">${lbl}: <span style="font-family:var(--mono)">${fmt(v)} / ${fmt(max)}</span></div>
     <div class="pbar"><div class="pfill${pct>=100?' full':''}" style="width:${pct}%"></div></div>`;
 }
 function renderMetas(){
@@ -2203,7 +2267,7 @@ function renderMetas(){
     const pp=promediosSemanales(S.bodyweight,'kg').find(p=>p.week===wkNow);
     if(pp){
       const d=pp.avg-g.peso;
-      html+=`<div class="sub" style="margin-top:6px">Peso: a <span style="font-family:var(--num-font)">${fmt1(Math.abs(d))} kg</span> de tu objetivo (${fmt1(g.peso)} kg)</div>`;
+      html+=`<div class="sub" style="margin-top:6px">Peso: a <span style="font-family:var(--mono)">${fmt1(Math.abs(d))} kg</span> de tu objetivo (${fmt1(g.peso)} kg)</div>`;
     }
   }
   cont.innerHTML=html;
@@ -2396,37 +2460,35 @@ function statsSemana(){
 function dibujarResumen(st){
   const c=document.createElement('canvas'); c.width=800; c.height=1000;
   const x=c.getContext('2d');
-  x.fillStyle='#15181e'; x.fillRect(0,0,800,1000);
-  // discos decorativos
-  ['#e8443a','#3d7de0','#f0b429','#3fae62'].forEach((col,i)=>{
-    x.fillStyle=col; x.beginPath(); x.arc(72+i*36,72,13,0,7); x.fill();
-  });
-  x.fillStyle='#8c96a5'; x.font='700 28px sans-serif';
+  x.fillStyle='#0E1116'; x.fillRect(0,0,800,1000);
+  // la misma marca que la cabecera de la app
+  x.fillStyle='#4C8DFF'; x.fillRect(60,58,6,30);
+  x.fillStyle='#6E7A8A'; x.font='700 28px sans-serif';
   x.fillText('MI TRACKER · SEMANA '+st.n, 60, 150);
   const rango=weekLabel(st.wk).split('· ')[1]||'';
-  x.fillStyle='#e9ecf1'; x.font='800 46px sans-serif';
+  x.fillStyle='#E6EAF0'; x.font='800 46px sans-serif';
   x.fillText(rango, 60, 205);
   // tonelaje protagonista
-  x.fillStyle='#e8443a'; x.font='800 118px monospace';
+  x.fillStyle='#4C8DFF'; x.font='800 118px monospace';
   x.fillText(fmt(st.ton), 60, 355);
-  x.fillStyle='#8c96a5'; x.font='700 30px sans-serif';
+  x.fillStyle='#6E7A8A'; x.font='700 30px sans-serif';
   x.fillText('KG DE TONELAJE · '+st.ses+' SESION'+(st.ses===1?'':'ES'), 60, 405);
   // métricas secundarias
   const filas=[
-    ['#3d7de0','PESO PROMEDIO', st.peso!=null?
+    ['#9AA6B6','PESO PROMEDIO', st.peso!=null?
       fmt1(st.peso)+' kg'+(st.dPeso!=null? '  ('+(st.dPeso>0?'+':'')+fmt1(st.dPeso)+')':'') : '–'],
-    ['#3fae62','PASOS PROMEDIO', st.pasos!=null? fmt(st.pasos):'–'],
-    ['#f0b429','ADHERENCIA AL PLAN', st.adh!=null? fmt1(st.adh/10)+' / 10':'–']
+    ['#9AA6B6','PASOS PROMEDIO', st.pasos!=null? fmt(st.pasos):'–'],
+    ['#9AA6B6','ADHERENCIA AL PLAN', st.adh!=null? fmt1(st.adh/10)+' / 10':'–']
   ];
   let y=510;
   filas.forEach(([col,lbl,val])=>{
-    x.fillStyle=col; x.beginPath(); x.arc(74,y-10,11,0,7); x.fill();
-    x.fillStyle='#8c96a5'; x.font='700 27px sans-serif'; x.fillText(lbl,102,y);
-    x.fillStyle='#e9ecf1'; x.font='800 56px monospace'; x.fillText(val,102,y+62);
+    x.fillStyle='#2A3441'; x.fillRect(60,y-40,680,1);
+    x.fillStyle=col; x.font='700 27px sans-serif'; x.fillText(lbl,60,y);
+    x.fillStyle='#E6EAF0'; x.font='800 56px monospace'; x.fillText(val,60,y+62);
     y+=148;
   });
-  x.fillStyle='#323a48'; x.fillRect(60,930,680,2);
-  x.fillStyle='#8c96a5'; x.font='26px sans-serif';
+  x.fillStyle='#2A3441'; x.fillRect(60,930,680,2);
+  x.fillStyle='#6E7A8A'; x.font='26px sans-serif';
   x.fillText('¿Me superas esta semana? 😏', 60, 972);
   return c;
 }
@@ -2564,7 +2626,7 @@ async function ligaRegistro(){
   if(!email || pass.length<6 || !username){ ligaMsg('Completa correo, contraseña (6+) y nombre de usuario.'); return; }
   if(!usernameValido(username)){ ligaMsg('El nombre debe tener 3-20 caracteres: solo letras, números, espacios o _'); return; }
   try{ localStorage.setItem(KEY+'-username-deseado', username); }catch(e){}
-  ligaMsg('Creando cuenta...');
+  ligaMsg('Creando cuenta…');
   const {data,error}=await sb.auth.signUp({email, password:pass});
   if(error){ ligaMsg('Error: '+error.message); return; }
   if(data.session){
@@ -2579,7 +2641,7 @@ async function ligaEntrar(){
   const email=document.getElementById('liga-email').value.trim();
   const pass=document.getElementById('liga-pass').value;
   if(!email || !pass){ ligaMsg('Escribe tu correo y contraseña.'); return; }
-  ligaMsg('Entrando...');
+  ligaMsg('Entrando…');
   const {data,error}=await sb.auth.signInWithPassword({email, password:pass});
   if(error){ ligaMsg('Error: '+error.message); return; }
   sbUser=data.user;
@@ -2687,7 +2749,7 @@ async function cargarDatosLiga(){
     if(amigosMios.length){
       al.className='';
       al.innerHTML=amigosMios.map(p=>`<div class="chip"><span>${esc(p.username)}</span>
-        <button class="x" title="Quitar amigo" onclick="quitarAmigo('${p.id}','${esc(p.username)}')">✕</button></div>`).join('');
+        <button class="x" title="Quitar amigo" aria-label="Quitar a ${esc(p.username)} de amigos" onclick="quitarAmigo('${p.id}','${esc(p.username)}')">✕</button></div>`).join('');
     } else { al.className='empty'; al.textContent='Sin amigos todavía. Agrega con su código 👇'; }
 
     // ligas
@@ -2700,8 +2762,8 @@ async function cargarDatosLiga(){
         <div class="chip"><span><strong>${esc(l.name)}</strong>
           <span style="color:var(--muted);font-size:.75rem"> · código ${l.join_code}</span></span>
           <span style="flex:none">
-            <button class="x" title="Copiar código" onclick="copiarTexto('${l.join_code}')">📋</button>
-            <button class="x" title="Salir de la liga" onclick="salirDeLiga('${l.id}','${esc(l.name)}')">✕</button>
+            <button class="x" title="Copiar código" aria-label="Copiar código de ${esc(l.name)}" onclick="copiarTexto('${esc(l.join_code)}')">📋</button>
+            <button class="x" title="Salir de la liga" aria-label="Salir de la liga ${esc(l.name)}" onclick="salirDeLiga('${l.id}','${esc(l.name)}')">✕</button>
           </span></div>`).join('');
     } else { ll.className='empty'; ll.textContent='No estás en ninguna liga aún. Crea una o únete con un código.'; }
 
@@ -2732,7 +2794,7 @@ async function agregarAmigo(){
   cargarDatosLiga();
 }
 async function quitarAmigo(fid, nombre){
-  confirmar('¿Quitar a '+nombre+' de tus amigos? Dejarán de ver los datos del otro.', async ()=>{
+  confirmar('¿Quitar a '+esc(nombre)+' de tus amigos? Dejarán de ver los datos del otro.', async ()=>{
     const [a,b]=[sbUser.id,fid].sort();
     await sb.from('friendships').delete().eq('user_a',a).eq('user_b',b);
     toast(nombre+' eliminado');
@@ -2775,7 +2837,7 @@ async function unirseLiga(){
   cargarDatosLiga();
 }
 async function salirDeLiga(id, nombre){
-  confirmar('¿Salir de la liga "'+nombre+'"? Puedes volver a entrar con el código cuando quieras.', async ()=>{
+  confirmar('¿Salir de la liga "'+esc(nombre)+'"? Puedes volver a entrar con el código cuando quieras.', async ()=>{
     await sb.from('league_members').delete().eq('league_id',id).eq('user_id',sbUser.id);
     toast('Saliste de '+nombre);
     cargarDatosLiga();
@@ -2842,7 +2904,7 @@ async function cargarTabla(){
         <span class="pos">${medallas[i]||(i+1)+'º'}</span>
         <span class="quien">${esc(f.nombre)} ${f.id===sbUser.id? '<span class="yo">TÚ</span>':''}</span>
         <span class="nums"><span class="tonn">${progHtml}</span><br>
-          ${fmt(f.ton)} kg · ${f.ses} ses · ${f.pasos!=null? fmt(f.pasos)+' pasos':'– pasos'} · ${f.adh!=null? f.adh+'%':'–'}</span>
+          ${fmt(f.ton)} kg · ${esc(f.ses)} ses · ${f.pasos!=null? fmt(f.pasos)+' pasos':'– pasos'} · ${f.adh!=null? esc(f.adh)+'%':'–'}</span>
       </div>`;
     }).join('');
   }catch(e){
@@ -2974,10 +3036,14 @@ async function renderFotos(){
     grid.innerHTML=fotos.map(f=>{
       const url=URL.createObjectURL(f.blob); fotosURLs.push(url);
       const wl=weekLabel(weekKey(f.date)).split(' · ')[0];
-      return `<div class="foto-thumb ${fotosSel.includes(f.id)?'sel':''}" onclick="selFoto(${f.id})">
-        <img src="${url}" alt="Foto de progreso">
-        <span class="ft-label">${wl} · ${fechaCorta(f.date)}</span>
-        <button class="ft-x" onclick="event.stopPropagation();eliminarFoto(${f.id})">✕</button>
+      const sel=fotosSel.includes(f.id);
+      return `<div class="foto-thumb ${sel?'sel':''}">
+        <button class="ft-sel" onclick="selFoto(${f.id})" aria-pressed="${sel}"
+          aria-label="Seleccionar foto ${wl}, ${fechaCorta(f.date)}">
+          <img src="${url}" alt="">
+          <span class="ft-label" aria-hidden="true">${wl} · ${fechaCorta(f.date)}</span>
+        </button>
+        <button class="ft-x" onclick="eliminarFoto(${f.id})" title="Eliminar" aria-label="Eliminar foto ${wl}, ${fechaCorta(f.date)}">✕</button>
       </div>`;
     }).join('');
   }
@@ -3003,6 +3069,8 @@ async function compararFotos(){
   const cerrar=()=>{ urls.forEach(u=>URL.revokeObjectURL(u)); ov.remove(); };
   ov.querySelector('#cf-cerrar').onclick=cerrar;
   ov.addEventListener('click',e=>{ if(e.target===ov) cerrar(); });
+  ov.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
+  ov.querySelector('#cf-cerrar').focus();
 }
 
 /* ================= MODO COACH: enviar programas ================= */
@@ -3049,10 +3117,10 @@ function renderCoachSel(){
     modoEnvio(modoActual);
   cont.innerHTML = S.routines.length
     ? S.routines.map(r=>`
-      <div class="chip" style="cursor:pointer" onclick="toggleCoachRutina(${r.id})">
-        <span>${coachSel.has(r.id)? '☑':'☐'} <strong>${esc(r.name)}</strong>
+      <button class="chip" role="checkbox" aria-checked="${coachSel.has(r.id)}" onclick="toggleCoachRutina(${r.id})">
+        <span><span aria-hidden="true">${coachSel.has(r.id)? '☑':'☐'}</span> <strong>${esc(r.name)}</strong>
           <span style="color:var(--muted);font-size:.75rem"> · ${r.exercises.length} ejercicios</span></span>
-      </div>`).join('')
+      </button>`).join('')
     : '<div class="sub">No tienes rutinas propias. Crea una abajo solo para enviar.</div>';
 
   const bl=document.getElementById('coach-mis-bloques');
@@ -3060,10 +3128,10 @@ function renderCoachSel(){
   bl.innerHTML = bloques.length
     ? bloques.map(b=>{
         const rs=rutinasDelBloque(b).length;
-        return `<div class="chip" style="cursor:pointer" onclick="toggleCoachBloque(${b.id})">
-          <span>${coachBloque===b.id? '☑':'☐'} <strong>${esc(b.name)}</strong>
+        return `<button class="chip" role="radio" aria-checked="${coachBloque===b.id}" onclick="toggleCoachBloque(${b.id})">
+          <span><span aria-hidden="true">${coachBloque===b.id? '☑':'☐'}</span> <strong>${esc(b.name)}</strong>
             <span style="color:var(--muted);font-size:.75rem"> · ${b.weeks} semanas · ${rs} rutina${rs===1?'':'s'}${b.steps? ' · '+fmt(b.steps)+' pasos':''}</span></span>
-        </div>`;
+        </button>`;
       }).join('')
     : '<div class="sub">Aún no has creado bloques.</div>';
 
@@ -3073,8 +3141,8 @@ function renderCoachSel(){
       <div class="chip"><span><strong>${esc(b.name)}</strong>
         <span style="color:var(--muted);font-size:.75rem"> · ${b.exercises.length} ejercicios</span></span>
         <span style="flex:none">
-          <button class="x" onclick="editarBorrador(${i})" title="Editar">✎</button>
-          <button class="x" onclick="rmBorrador(${i})" title="Quitar">✕</button>
+          <button class="x" onclick="editarBorrador(${i})" title="Editar" aria-label="Editar ${esc(b.name)}">✎</button>
+          <button class="x" onclick="rmBorrador(${i})" title="Quitar" aria-label="Quitar ${esc(b.name)} del envío">✕</button>
         </span></div>`).join('')
     : '';
 }
@@ -3113,9 +3181,9 @@ function renderBorEjs(){
       <div class="chip"><span>${i+1}. ${esc(e.name)}
         <span style="color:var(--muted);font-size:.75rem"> · ${e.sets}×${e.min}-${e.max}${e.inten? ' +'+e.inten:''}</span></span>
         <span style="flex:none;display:flex;gap:2px">
-          <button class="x" onclick="moverBorEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir">↑</button>
-          <button class="x" onclick="moverBorEj(${i},1)" ${i===n-1?'disabled style="opacity:.25"':''} title="Bajar">↓</button>
-          <button class="x" onclick="borRmEj(${i})">✕</button>
+          <button class="x" onclick="moverBorEj(${i},-1)" ${i===0?'disabled style="opacity:.25"':''} title="Subir" aria-label="Subir ${esc(e.name)}">↑</button>
+          <button class="x" onclick="moverBorEj(${i},1)" ${i===n-1?'disabled style="opacity:.25"':''} title="Bajar" aria-label="Bajar ${esc(e.name)}">↓</button>
+          <button class="x" onclick="borRmEj(${i})" title="Quitar" aria-label="Quitar ${esc(e.name)}">✕</button>
         </span></div>`).join('')
     || '<div class="sub">Agrega los ejercicios de esta rutina.</div>';
 }
@@ -3315,12 +3383,12 @@ async function cargarCoach(){
       <div class="chip" style="flex-direction:column;align-items:stretch;gap:7px">
         <div>${a.replaces? '<span class="badge">Actualización</span> ':''}${esBloque? '<span class="badge">Bloque</span> ':''}<strong>${esc(a.name)}</strong>
           <span style="color:var(--muted);font-size:.75rem"> · de ${esc(nombre[a.coach_id]||'tu coach')}${
-            esBloque? ' · '+blk.weeks+' semanas':''} · ${rs.length} rutina${rs.length===1?'':'s'}</span></div>
+            esBloque? ' · '+esc(blk.weeks)+' semanas':''} · ${rs.length} rutina${rs.length===1?'':'s'}</span></div>
         ${esBloque&&blk.desc? `<div class="sub" style="margin:0">${esc(blk.desc)}</div>`:''}
         ${(a.steps || (esBloque&&blk.steps))? `<div class="sub" style="margin:0"><strong>Pasos diarios:</strong> ${fmt(a.steps||blk.steps)}</div>`:''}
         ${cal}
         ${rs.map(r=>`<div class="sub" style="margin:0"><strong>${esc(r.name)}</strong>: ${
-          r.exercises.map(e=>esc(e.name)+' '+e.sets+'×'+e.min+'-'+e.max+(e.inten? ' +'+e.inten:'')).join(' · ')}</div>`).join('')}
+          r.exercises.map(e=>esc(e.name)+' '+esc(e.sets)+'×'+esc(e.min)+'-'+esc(e.max)+(e.inten? ' +'+esc(e.inten):'')).join(' · ')}</div>`).join('')}
         ${a.note? `<div class="sub" style="margin:0;color:var(--warn)">${esc(a.note)}</div>`:''}
         <div class="row">
           <button class="btn primary block small" onclick="importarRutina('${a.id}')">${a.replaces? 'Aplicar cambios':'Importar'+(esBloque? ' bloque':(rs.length>1? ' todas':''))}</button>
@@ -3344,9 +3412,9 @@ async function cargarCoach(){
     env.innerHTML=enviadas.slice(0,20).map(a=>`
       <div class="list-item"><span>${esc(a.name)}
         <span class="l">→ ${esc(nombre[a.athlete_id]||'alumno')} · ${rutinasDe(a).length} rutina(s)${a.steps? ' · '+fmt(a.steps)+' pasos':''}</span></span>
-        <span class="r">${icono[a.status]||''} ${a.status}
-          <button class="x" onclick="editarEnvio('${a.id}')" title="Editar y reenviar">✎</button>
-          <button class="x" onclick="borrarAsignacion('${a.id}')" title="Quitar">✕</button></span></div>`).join('');
+        <span class="r">${icono[a.status]||''} ${esc(a.status)}
+          <button class="x" onclick="editarEnvio('${a.id}')" title="Editar y reenviar" aria-label="Editar y reenviar ${esc(a.name)}">✎</button>
+          <button class="x" onclick="borrarAsignacion('${a.id}')" title="Quitar" aria-label="Quitar envío ${esc(a.name)}">✕</button></span></div>`).join('');
   } else { env.className='empty'; env.textContent='Aún no has enviado nada.'; }
 }
 
@@ -3375,7 +3443,7 @@ async function cargarAlumnos(asignadas){
       const dPeso=(a.peso!=null && b && b.peso!=null)? a.peso-b.peso : null;
       const series=a.series||{};
       const detalle=MUSCULOS.filter(([k])=>series[k])
-        .map(([k,n])=>n+' '+series[k]).join(' · ');
+        .map(([k,n])=>n+' '+esc(series[k])).join(' · ');
       const alerta=[];
       if(a.rpe!=null && a.rpe>=9) alerta.push('RPE alto');
       if(a.adherencia!=null && a.adherencia<70) alerta.push('adherencia baja');
@@ -3385,10 +3453,10 @@ async function cargarAlumnos(asignadas){
         <summary style="display:flex;align-items:center;gap:8px">
           <span style="flex:1"><strong>${esc(p.username)}</strong>
             ${alerta.length? `<span class="inten-badge" style="margin-left:6px">${alerta[0]}</span>`:''}</span>
-          <span class="num" style="font-size:.8rem;color:var(--text-dim)">${a.sesiones} ses</span>
+          <span class="num" style="font-size:.8rem;color:var(--text-dim)">${esc(a.sesiones)} ses</span>
         </summary>
         <div style="padding-bottom:10px">
-          <div class="list-item"><span class="l">Entrenamientos</span><span class="r">${a.sesiones}</span></div>
+          <div class="list-item"><span class="l">Entrenamientos</span><span class="r">${esc(a.sesiones)}</span></div>
           <div class="list-item"><span class="l">Tonelaje</span><span class="r">${fmt(a.ton||0)} kg</span></div>
           <div class="list-item"><span class="l">Peso corporal</span><span class="r">${
             a.peso!=null? fmt1(a.peso)+' kg':'–'}${dPeso!=null? ` <span class="delta ${dPeso>0?'down':'up'}">${dPeso>0?'+':''}${fmt1(dPeso)}</span>`:''}</span></div>
@@ -3438,7 +3506,7 @@ function pintarBannerEdicion(){
   cont.innerHTML=`<div class="chip" style="border-color:var(--accent)">
     <span>Editando un envío ${envioEditando.status==='pendiente'? 'pendiente':'ya aceptado'}${
       envioEditando.kind==='bloque'? ' · bloque (se conserva su calendario)':''}</span>
-    <button class="x" onclick="cancelarEdicionEnvio()" title="Cancelar">✕</button></div>`;
+    <button class="x" onclick="cancelarEdicionEnvio()" title="Cancelar" aria-label="Cancelar edición">✕</button></div>`;
   document.getElementById('btn-enviar').textContent =
     envioEditando.status==='pendiente'? 'Guardar cambios':'Enviar actualización';
 }
@@ -3532,9 +3600,12 @@ function rechazarRutina(id){
     cargarCoach();
   });
 }
-async function borrarAsignacion(id){
-  await sb.from('assigned_routines').delete().eq('id',id);
-  cargarCoach();
+function borrarAsignacion(id){
+  confirmar('¿Quitar este envío? Si tu alumno aún no lo importó, dejará de verlo.', async ()=>{
+    await sb.from('assigned_routines').delete().eq('id',id);
+    toast('Envío quitado');
+    cargarCoach();
+  });
 }
 
 /* ================= RESPALDO EN LA NUBE ================= */
@@ -3589,13 +3660,7 @@ async function bajarNube(){
     if(d.goals) S.goals=d.goals;
     if(d.anchor) S.anchor=d.anchor;
     if(d.checkinNota!=null) S.checkinNota=d.checkinNota;
-    S.routines=S.routines.map(r=>({ ...r,
-      exercises:(r.exercises||[]).map(e=>{
-        const o = typeof e==='string'? {name:e,sets:3}:{...e};
-        if(o.min==null) o.min=8;
-        if(o.max==null) o.max=12;
-        return o;
-      })}));
+    S.routines=normalizarRutinas(S.routines);
     ensureAnchor(); save(); renderAll();
     toast('Datos restaurados en este equipo ✓');
     estadoNube();
@@ -3654,8 +3719,7 @@ function importar(input){
     }catch(e){ toast('El archivo no es un respaldo válido'); return; }
     confirmar('Esto reemplaza los datos actuales por los del respaldo. ¿Continuar?', ()=>{
       S={ sessions:[], bodyweight:[], steps:[], adherence:{}, exercises:[], routines:[], blocks:[], ...data };
-      S.routines=S.routines.map(r=>({ ...r,
-        exercises:r.exercises.map(e=> typeof e==='string'? {name:e, sets:3}:e) }));
+      S.routines=normalizarRutinas(S.routines);
       ensureAnchor();
       save(); renderAll();
       toast('Respaldo restaurado ✓');

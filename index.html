@@ -104,7 +104,7 @@
     width:100%;font-family:inherit;transition:border-color .15s}
   input:focus,select:focus{outline:none;border-color:var(--accent);
     box-shadow:0 0 0 3px var(--accent-dim)}
-  input[type=number]{font-family:var(--mono)}
+  input[type=number],input[inputmode=decimal]{font-family:var(--mono)}
   input::placeholder{color:var(--muted)}
   button,summary{touch-action:manipulation}
   .x:focus-visible,.daycell:focus-visible,.chip:focus-visible,.ft-sel:focus-visible,
@@ -434,9 +434,9 @@
         <summary>Calculadora de discos</summary>
         <div class="row" style="margin-top:8px">
           <div><label for="disc-obj">Peso total</label>
-            <input type="number" id="disc-obj" inputmode="decimal" step="2.5" min="0" placeholder="100"></div>
+            <input type="text" id="disc-obj" inputmode="decimal" autocomplete="off" step="2.5" min="0" placeholder="100"></div>
           <div><label for="disc-barra">Barra</label>
-            <input type="number" id="disc-barra" inputmode="decimal" step="2.5" min="0" value="20"></div>
+            <input type="text" id="disc-barra" inputmode="decimal" autocomplete="off" step="2.5" min="0" value="20"></div>
           <button class="btn ghost small" style="height:38px" onclick="calcDiscos()">Calcular</button>
         </div>
         <div class="sub" id="disc-res" style="margin-top:6px"></div>
@@ -497,7 +497,7 @@
       </div>
       <div>
         <label for="peso-kg">Peso (kg)</label>
-        <input type="number" id="peso-kg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="72.5">
+        <input type="text" id="peso-kg" inputmode="decimal" autocomplete="off" step="0.1" min="20" max="300" placeholder="72.5">
       </div>
       <button class="btn primary small" style="height:38px" onclick="addPeso()">Guardar</button>
     </div>
@@ -606,7 +606,7 @@
       <div><label for="meta-pasos">Pasos/día</label>
         <input type="number" id="meta-pasos" inputmode="numeric" min="1000" step="500" placeholder="10000"></div>
       <div><label for="meta-peso">Peso obj. (kg)</label>
-        <input type="number" id="meta-peso" inputmode="decimal" min="20" step="0.5" placeholder="75"></div>
+        <input type="text" id="meta-peso" inputmode="decimal" autocomplete="off" min="20" step="0.5" placeholder="75"></div>
     </div>
     <button class="btn primary block small" onclick="guardarMetas()">Guardar metas</button>
   </div>
@@ -855,6 +855,23 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ================= ENTRADA DECIMAL =================
+   Los campos de peso usan inputmode="decimal": en teclados en español solo
+   aparece la coma, así que se convierte a punto mientras se escribe
+   (antes de los oninput de cada campo) y se descarta cualquier otro carácter. */
+document.addEventListener('input',ev=>{
+  const el=ev.target;
+  if(!el || el.inputMode!=='decimal') return;
+  let v=el.value.replace(/,/g,'.').replace(/[^0-9.]/g,'');
+  const p=v.indexOf('.');
+  if(p>=0) v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'');
+  if(v!==el.value){
+    const pos=el.selectionStart;
+    el.value=v;
+    try{ el.setSelectionRange(pos,pos); }catch(e){}
+  }
+},true);
+
 /* ================= ESTADO Y ALMACENAMIENTO ================= */
 const KEY = 'gym-tracker-noe';
 let S = { sessions: [], bodyweight: [], steps: [], adherence: {}, exercises: [], routines: [], blocks: [] };
@@ -1540,7 +1557,7 @@ function bloqueInten(e,i){
           ? `<input type="number" inputmode="numeric" placeholder="seg" step="5" min="0" value="${it.rest}"
                  aria-label="Descanso ${k+1} en segundos" oninput="setIntenVal(${i},${k},'rest',this.value)">
              <span style="color:var(--muted);font-size:.72rem">desc</span>`
-          : `<input type="number" inputmode="decimal" placeholder="kg" step="0.5" min="0" value="${it.kg}"
+          : `<input type="text" inputmode="decimal" autocomplete="off" placeholder="kg" step="0.5" min="0" value="${it.kg}"
                  aria-label="Kg caída ${k+1}" oninput="setIntenVal(${i},${k},'kg',this.value)">
              <span style="color:var(--muted)" aria-hidden="true">×</span>`}
         <input type="number" inputmode="numeric" placeholder="reps" step="1" min="0" value="${it.reps}"
@@ -1572,7 +1589,7 @@ function renderDraft(rebuild=true){
         return `
         <div class="serie">
           <span class="n">${j+1}</span>
-          <input type="number" inputmode="decimal" placeholder="${prev? prev.kg:'kg'}" step="0.5" min="0" value="${s.kg}"
+          <input type="text" inputmode="decimal" autocomplete="off" placeholder="${prev? prev.kg:'kg'}" step="0.5" min="0" value="${s.kg}"
                  aria-label="Kg serie ${j+1}" oninput="setVal(${i},${j},'kg',this.value)">
           <span style="color:var(--muted)" aria-hidden="true">×</span>
           <input type="number" inputmode="numeric" placeholder="${prev? prev.reps:'reps'}" step="1" min="0" value="${s.reps}"

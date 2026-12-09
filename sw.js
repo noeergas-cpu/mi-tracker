@@ -1,5 +1,5 @@
 // Service worker: permite instalar la app y usarla sin internet
-const CACHE = 'mi-tracker-v5';
+const CACHE = 'mi-tracker-v6';
 const FILES = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

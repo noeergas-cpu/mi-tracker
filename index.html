@@ -26,21 +26,21 @@
      retroceso. Nunca decoran. Números en fuente tabular, como
      una planilla de programación. */
   :root{
-    --ink:#0E1116;
-    --s1:#161B22;
-    --s2:#1D242E;
-    --s3:#252E3A;
-    --line:#2A3441;
-    --line-soft:#212936;
-    --text:#E6EAF0;
-    --text-dim:#9AA6B6;
-    --muted:#6E7A8A;
+    --ink:#0B0E13;
+    --s1:#12161D;
+    --s2:#1A202A;
+    --s3:#232B37;
+    --line:#2A3442;
+    --line-soft:#1E2530;
+    --text:#E8ECF2;
+    --text-dim:#A7B1C0;
+    --muted:#8F9AAB;
     --accent:#4C8DFF;
     --accent-dim:rgba(76,141,255,.14);
     --up:#3FB27F;
     --down:#E5484D;
     --warn:#E8A33D;
-    --r-sm:8px; --r:12px; --r-lg:16px;
+    --r-sm:10px; --r:14px; --r-lg:18px;
     --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -58,12 +58,10 @@
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
   /* ---------- cabecera ---------- */
-  header{display:flex;align-items:baseline;gap:10px;padding:10px 2px 16px}
-  header h1{font-size:.95rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-  header .mark{width:3px;height:15px;background:var(--accent);border-radius:2px;
-    align-self:center;flex:none}
-  header .date{margin-left:auto;font-size:.72rem;color:var(--muted);
-    letter-spacing:.04em;text-transform:uppercase}
+  header{padding:8px 2px 16px}
+  header h1{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+  header .date{font-size:.74rem;font-weight:600;color:var(--muted);
+    letter-spacing:.08em;text-transform:uppercase}
 
   /* ---------- navegación ---------- */
   nav{position:fixed;bottom:0;left:0;right:0;background:rgba(14,17,22,.94);
@@ -74,10 +72,8 @@
     padding:11px 2px 12px;cursor:pointer;font-family:inherit;
     font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
     position:relative;transition:color .15s}
-  nav button .ico{display:block;font-size:1.05rem;margin-bottom:3px;
-    filter:grayscale(1) opacity(.55);transition:filter .15s}
-  nav button.active{color:var(--text)}
-  nav button.active .ico{filter:none}
+  nav button .ico{display:block;margin:0 auto 4px;width:22px;height:22px}
+  nav button.active{color:#7FB0FF}
   nav button.active::before{content:"";position:absolute;top:0;left:50%;
     transform:translateX(-50%);width:26px;height:2px;background:var(--accent)}
   nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
@@ -114,13 +110,13 @@
     color:var(--muted);display:block;margin-bottom:5px}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    border:1px solid transparent;border-radius:var(--r-sm);padding:11px 15px;
+    border:1px solid transparent;border-radius:var(--r-sm);padding:11px 15px;min-height:44px;
     font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit;
     transition:filter .12s,transform .08s;letter-spacing:.01em}
   .btn.primary{background:var(--accent);color:#08111F}
   .btn.ghost{background:var(--s2);color:var(--text);border-color:var(--line)}
   .btn.quiet{background:none;color:var(--text-dim);border-color:var(--line)}
-  .btn.small{padding:7px 11px;font-size:.76rem}
+  .btn.small{padding:7px 11px;font-size:.78rem;min-height:36px}
   .btn.block{width:100%}
   .btn:hover{filter:brightness(1.12)}
   .btn:active{transform:scale(.985)}
@@ -311,14 +307,81 @@
     letter-spacing:.08em;margin-left:4px}
   .liga-fila .nums{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:right}
   .liga-fila .nums .tonn{font-size:.92rem;color:var(--text);font-weight:700}
+
+  /* ---------- tarjeta «Toca hoy» ---------- */
+  .hero{background:#141B27;border:1px solid #24324A;border-radius:20px;padding:18px;margin-bottom:11px}
+  .hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .hero .eyebrow{color:#7FB0FF}
+  .hero .ult{font-size:.76rem;color:var(--muted)}
+  .hero h3{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+  .hero .meta{font-size:.82rem;color:var(--text-dim);margin-top:4px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+  .hero .chips span{font-size:.76rem;padding:5px 10px;border-radius:99px;background:#1C2433;color:#C9D2DE}
+  .hero .btn.primary{min-height:52px;font-size:1rem;font-weight:700;border-radius:14px}
+
+  /* ---------- series: tabla tipo planilla ---------- */
+  .set-head,.set-row{display:grid;grid-template-columns:14px 52px minmax(0,1fr) minmax(0,1fr) 50px 44px;
+    gap:5px;align-items:center}
+  .set-head{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin:2px 0 6px;text-align:center}
+  .set-row{padding:3px 0;border-radius:12px;margin-bottom:4px;row-gap:2px}
+  .set-row .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:center}
+  .set-row input{padding:0 4px;height:44px;font-size:.98rem;font-weight:700;text-align:center}
+  .set-row input::placeholder{font-weight:500;font-size:.8rem}
+  #ej-lista .ej{padding:12px 10px}
+  .set-row select{height:44px;padding:0 2px;font-size:.8rem;font-family:var(--mono);text-align:center}
+  .set-row .ant{height:44px;border-radius:var(--r-sm);border:1px dashed #2E3A4C;background:none;
+    color:var(--text-dim);font-family:var(--mono);font-size:.74rem;padding:0;cursor:pointer;min-width:0}
+  .set-row .ant:disabled{opacity:.4;cursor:default}
+  .set-row .chk{width:44px;height:44px;border-radius:var(--r-sm);border:1px solid var(--line);
+    background:var(--s2);color:var(--muted);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;padding:0}
+  .set-row .eq{grid-column:2/6;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .set-row .rm{grid-column:6;min-height:28px;font-size:.8rem}
+  .set-row.done{background:#11231B}
+  .set-row.done input,.set-row.done select{background:#132A20;border-color:#1F3D2F}
+  .set-row.done .chk{background:#2E8B62;border-color:#2E8B62;color:#fff}
+  .set-row .ant:focus-visible,.set-row .chk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn-repetir{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;
+    border-radius:var(--r-sm);border:1px solid #2B3A55;background:#1A2232;color:#A9C9FF;
+    font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;margin:0 0 10px}
+
+  /* ---------- barra de descanso fija ---------- */
+  #rest-bar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:516px;
+    bottom:calc(72px + env(safe-area-inset-bottom));z-index:15;background:#1A2232;
+    border:1px solid #2B3A55;border-radius:18px;padding:10px 12px 10px 14px;
+    display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  body.resting #rest-bar{display:flex}
+  body.resting.fuera-sesion #rest-bar{display:none}
+  body.resting{padding-bottom:170px}
+  body.resting .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
+  #rest-bar .rb-info{flex:1;min-width:0}
+  #rest-bar .rb-lbl{font-size:.74rem;color:var(--text-dim)}
+  #rest-bar .rb-time{font-family:var(--mono);font-size:1.6rem;font-weight:700;line-height:1.1}
+  #rest-bar .rb-track{height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
+  #rest-bar .rb-fill{height:100%;background:var(--accent);transition:width .25s linear}
+  #rest-bar button{min-height:44px;border-radius:12px;font-family:var(--mono);font-weight:600;
+    font-size:.86rem;cursor:pointer;border:1px solid #2B3A55;background:#121925;color:var(--text);padding:0 10px}
+  #rest-bar button.skip{font-family:inherit;font-weight:700;border:0;background:var(--text);color:var(--ink)}
+
+  /* ---------- volumen: zona MEV–MRV ---------- */
+  .vol-track{position:relative;height:10px;border-radius:5px;background:var(--s2);margin-top:6px}
+  .vol-band{position:absolute;top:0;bottom:0;background:#1E2B40}
+  .vol-fill{position:absolute;top:2px;height:6px;left:0;border-radius:3px}
+
+  /* ---------- coach: lista de alumnos ---------- */
+  .avatar{width:40px;height:40px;border-radius:20px;background:#1C2433;flex:none;display:flex;
+    align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#C9D2DE}
+  .alerta-box{background:#1E1910;border:1px solid #4A3818;border-radius:14px;padding:11px 13px;
+    font-size:.82rem;line-height:1.45;color:#E6D8BF;margin-bottom:10px}
+  .alerta-box b{color:#F6E7CC}
 </style>
 </head>
 <body>
 
 <header>
-  <span class="mark" aria-hidden="true"></span>
-  <h1>Mi Tracker</h1>
-  <span class="date" id="hoy-label"></span>
+  <div class="date" id="hoy-label"></div>
+  <h1 id="titulo-tab">Hoy</h1>
 </header>
 
 <!-- ================= SESIÓN ================= -->
@@ -328,6 +391,13 @@
   <div id="vista-elegir">
 
     <div id="bloque-activo"></div>
+    <div id="hoy-hero"></div>
+
+    <div class="card">
+      <h2 id="h2-rutinas">¿Qué toca hoy?</h2>
+      <div class="rutina-grid" id="rutina-grid"></div>
+      <button class="btn ghost block small" onclick="sesionLibre()">Sesión libre (sin rutina)</button>
+    </div>
 
     <div class="card" id="card-bloques">
       <h2>Bloques de entrenamiento</h2>
@@ -352,11 +422,6 @@
           <button class="btn ghost" onclick="cerrarEditorBloque()">Volver</button>
         </div>
       </div>
-    </div>
-    <div class="card">
-      <h2>¿Qué toca hoy?</h2>
-      <div class="rutina-grid" id="rutina-grid"></div>
-      <button class="btn ghost block small" onclick="sesionLibre()">Sesión libre (sin rutina)</button>
     </div>
 
     <div class="card">
@@ -420,30 +485,6 @@
     </div>
 
     <div class="card">
-      <h2>Herramientas</h2>
-      <div class="sub">Descanso entre series (vibra al terminar)</div>
-      <div class="row" style="margin:6px 0 4px">
-        <button class="btn ghost small" onclick="startTimer(60)">1:00</button>
-        <button class="btn ghost small" onclick="startTimer(90)">1:30</button>
-        <button class="btn ghost small" onclick="startTimer(120)">2:00</button>
-        <button class="btn ghost small" onclick="startTimer(180)">3:00</button>
-        <div class="timer-disp" id="timer-disp" role="timer" aria-label="Tiempo de descanso">–:––</div>
-        <button class="x" onclick="stopTimer()" title="Detener" aria-label="Detener temporizador">✕</button>
-      </div>
-      <details>
-        <summary>Calculadora de discos</summary>
-        <div class="row" style="margin-top:8px">
-          <div><label for="disc-obj">Peso total</label>
-            <input type="text" id="disc-obj" inputmode="decimal" autocomplete="off" step="2.5" min="0" placeholder="100"></div>
-          <div><label for="disc-barra">Barra</label>
-            <input type="text" id="disc-barra" inputmode="decimal" autocomplete="off" step="2.5" min="0" value="20"></div>
-          <button class="btn ghost small" style="height:38px" onclick="calcDiscos()">Calcular</button>
-        </div>
-        <div class="sub" id="disc-res" style="margin-top:6px"></div>
-      </details>
-    </div>
-
-    <div class="card">
       <h2><span id="titulo-sesion">Sesión</span></h2>
       <div class="row" style="margin-bottom:10px">
         <div>
@@ -473,6 +514,30 @@
       <div class="row">
         <button class="btn primary block" id="btn-guardar-ses" onclick="guardarSesion()" disabled>✓ Terminar entrenamiento</button>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Herramientas</h2>
+      <div class="sub">Descanso entre series (vibra al terminar)</div>
+      <div class="row" style="margin:6px 0 4px">
+        <button class="btn ghost small" onclick="startTimer(60)">1:00</button>
+        <button class="btn ghost small" onclick="startTimer(90)">1:30</button>
+        <button class="btn ghost small" onclick="startTimer(120)">2:00</button>
+        <button class="btn ghost small" onclick="startTimer(180)">3:00</button>
+        <div class="timer-disp" id="timer-disp" role="timer" aria-label="Tiempo de descanso">–:––</div>
+        <button class="x" onclick="stopTimer()" title="Detener" aria-label="Detener temporizador">✕</button>
+      </div>
+      <details>
+        <summary>Calculadora de discos</summary>
+        <div class="row" style="margin-top:8px">
+          <div><label for="disc-obj">Peso total</label>
+            <input type="text" id="disc-obj" inputmode="decimal" autocomplete="off" step="2.5" min="0" placeholder="100"></div>
+          <div><label for="disc-barra">Barra</label>
+            <input type="text" id="disc-barra" inputmode="decimal" autocomplete="off" step="2.5" min="0" value="20"></div>
+          <button class="btn ghost small" style="height:38px" onclick="calcDiscos()">Calcular</button>
+        </div>
+        <div class="sub" id="disc-res" style="margin-top:6px"></div>
+      </details>
     </div>
 
     <div class="card" id="card-progreso" style="display:none">
@@ -614,7 +679,7 @@
   <div class="card">
     <h2>Volumen semanal · series por grupo</h2>
     <div id="volumen-lista" class="empty">Cargando…</div>
-    <div class="sub" style="margin-top:8px">Series efectivas de la semana y variación contra la anterior. La línea vertical marca el MEV (mínimo para crecer); el final de la barra, el MRV (techo recuperable).</div>
+    <div class="sub" style="margin-top:8px">Series efectivas de la semana y variación contra la anterior. La franja marca tu zona útil: desde el MEV (mínimo para crecer) hasta el MRV (techo recuperable).</div>
   </div>
 
   <div class="card">
@@ -845,12 +910,23 @@
 </section>
 
 <nav aria-label="Secciones">
-  <button id="tab-sesion" class="active" aria-current="page" onclick="tab('sesion')"><span class="ico" aria-hidden="true">🏋️</span>Sesión</button>
-  <button id="tab-peso" onclick="tab('peso')"><span class="ico" aria-hidden="true">⚖️</span>Peso</button>
-  <button id="tab-diario" onclick="tab('diario')"><span class="ico" aria-hidden="true">👟</span>Diario</button>
-  <button id="tab-resumen" onclick="tab('resumen')"><span class="ico" aria-hidden="true">📈</span>Resumen</button>
-  <button id="tab-liga" onclick="tab('liga')"><span class="ico" aria-hidden="true">🏆</span>Liga</button>
+  <button id="tab-sesion" class="active" aria-current="page" onclick="tab('sesion')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Hoy</button>
+  <button id="tab-peso" onclick="tab('peso')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10a3 3 0 0 1 6 0M12 10l1.5-2"/></svg>Peso</button>
+  <button id="tab-diario" onclick="tab('diario')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diario</button>
+  <button id="tab-resumen" onclick="tab('resumen')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
+  <button id="tab-liga" onclick="tab('liga')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Liga</button>
 </nav>
+
+<div id="rest-bar" role="timer" aria-label="Descanso">
+  <div class="rb-info">
+    <div class="rb-lbl" id="rb-lbl">Descanso</div>
+    <div class="rb-time" id="rb-time">0:00</div>
+    <div class="rb-track"><div class="rb-fill" id="rb-fill" style="width:100%"></div></div>
+  </div>
+  <button onclick="ajustarTimer(-15)" aria-label="Quitar 15 segundos">−15</button>
+  <button onclick="ajustarTimer(15)" aria-label="Sumar 15 segundos">+15</button>
+  <button class="skip" onclick="stopTimer()">Saltar</button>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1010,6 +1086,9 @@ function tab(name){
   document.getElementById('sec-'+name).classList.add('show');
   const tb=document.getElementById('tab-'+name);
   tb.classList.add('active'); tb.setAttribute('aria-current','page');
+  document.body.classList.toggle('fuera-sesion', name!=='sesion');
+  const tt=document.getElementById('titulo-tab');
+  if(tt) tt.textContent={sesion:'Hoy',peso:'Peso',diario:'Diario',resumen:'Resumen',liga:'Liga'}[name]||'';
   if(name==='resumen') renderResumen();
   if(name==='liga') renderLiga();
 }
@@ -1195,6 +1274,44 @@ function renderBloques(){
 }
 
 
+/* «Toca hoy»: si el bloque activo tiene rutina para hoy, va arriba con un botón grande */
+function rutinaDeHoy(){
+  const b=bloqueActivo();
+  if(!b || !b.days) return null;
+  const rid=b.days[(parseISO(hoyISO()).getDay()+6)%7];
+  return rid? S.routines.find(r=>String(r.id)===String(rid))||null : null;
+}
+function renderHoyHero(){
+  const cont=document.getElementById('hoy-hero');
+  if(!cont) return;
+  const r=rutinaDeHoy();
+  const h2=document.getElementById('h2-rutinas');
+  const hoy=hoyISO();
+  if(!r || S.sessions.some(s=>s.date===hoy && s.routineId===r.id)){
+    cont.innerHTML='';
+    if(h2) h2.textContent='¿Qué toca hoy?';
+    return;
+  }
+  if(h2) h2.textContent='Otras rutinas';
+  const ult=[...S.sessions].reverse().find(s=>s.routineId===r.id);
+  let hace='';
+  if(ult){
+    const d=Math.round((parseISO(hoy)-parseISO(ult.date))/86400000);
+    hace = d<=0? 'Última vez: hoy' : (d===1? 'Última vez: ayer' : 'Última vez: hace '+d+' días');
+  }
+  const series=r.exercises.reduce((a,e)=>a+(Number(e.sets)||0),0);
+  const grupos=[...new Set(r.exercises.map(e=>e.musc||adivinarMusculo(e.name)).filter(Boolean))]
+    .map(k=>MUSC_NOMBRE[k]||k).slice(0,5);
+  cont.innerHTML=`
+    <div class="hero">
+      <div class="top"><span class="eyebrow">Toca hoy</span><span class="ult">${hace}</span></div>
+      <h3>${esc(r.name)}</h3>
+      <div class="meta">${r.exercises.length} ejercicios · ${series} series</div>
+      ${grupos.length? `<div class="chips">${grupos.map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:'<div style="height:14px"></div>'}
+      <button class="btn primary block" onclick="empezarSesion(${r.id})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Empezar entrenamiento</button>
+    </div>`;
+}
+
 let editR = null; // {id, name, exercises:[]}
 
 /* ================= RUTINAS (crear / editar) ================= */
@@ -1211,6 +1328,7 @@ function renderRutinas(){
   }).join('');
   html+=`<button class="rutina-slot" onclick="nuevaRutina()">+ nueva rutina</button>`;
   grid.innerHTML=html;
+  renderHoyHero();
 
   // lista para gestionar
   const lista=document.getElementById('rutinas-lista');
@@ -1451,6 +1569,7 @@ function abrirEntrenamiento(){
   window.scrollTo(0,0);
 }
 function volverInicio(){
+  stopTimer();
   document.getElementById('vista-entrenando').style.display='none';
   document.getElementById('vista-elegir').style.display='block';
   renderRutinas(); renderSesiones(); renderBloques();
@@ -1496,6 +1615,42 @@ function moverEj(i, dir){
   renderDraft();
 }
 function setVal(i,j,campo,v){ draft[i].sets[j][campo]=v; renderDraft(false); }
+function kgTxt(kg){ return String(kg).replace('.',','); }
+/* Copiar lo de la vez anterior: un toque y la serie queda igual que la semana pasada */
+function llenarDesdeAnterior(e,j,forzar){
+  const prev=e.last&&e.last.sets[j];
+  if(!prev) return false;
+  const s=e.sets[j];
+  if(forzar || !s.kg) s.kg=String(prev.kg);
+  if(forzar || !s.reps) s.reps=String(prev.reps);
+  if((forzar || !s.rpe) && prev.rpe) s.rpe=String(prev.rpe);
+  return true;
+}
+function copiarAnterior(i,j){
+  if(llenarDesdeAnterior(draft[i],j,true)) renderDraft();
+}
+function marcarSerie(i,j){
+  const e=draft[i], s=e.sets[j];
+  if(s.done){ s.done=false; renderDraft(); return; }
+  llenarDesdeAnterior(e,j,false);
+  if(!(Number(s.kg)>0 && Number(s.reps)>0)){
+    renderDraft();
+    toast('Escribe kg y reps para marcar la serie');
+    return;
+  }
+  s.done=true;
+  renderDraft();
+  startTimer(descansoSeg, false);
+}
+function repetirSemana(i){
+  const e=draft[i]; let n=0;
+  e.sets.forEach((s,j)=>{
+    if(s.done || (s.kg && s.reps)) return;
+    if(llenarDesdeAnterior(e,j,false)) n++;
+  });
+  renderDraft();
+  if(n) toast('Copiadas '+n+(n===1?' serie':' series')+' de la vez anterior');
+}
 
 function tonEj(e){
   return e.sets.reduce((a,s)=>a+(Number(s.kg)||0)*(Number(s.reps)||0),0) + tonInten(e);
@@ -1587,22 +1742,30 @@ function renderDraft(rebuild=true){
       let series = e.sets.map((s,j)=>{
         const prev = e.last && e.last.sets[j] ? e.last.sets[j] : null;
         return `
-        <div class="serie">
+        <div class="set-row${s.done?' done':''}">
           <span class="n">${j+1}</span>
-          <input type="text" inputmode="decimal" autocomplete="off" placeholder="${prev? prev.kg:'kg'}" step="0.5" min="0" value="${s.kg}"
+          <button class="ant" onclick="copiarAnterior(${i},${j})" ${prev?'':'disabled'}
+                  title="Copiar lo de la vez anterior" aria-label="${prev? 'Copiar '+prev.kg+' kg por '+prev.reps+' en la serie '+(j+1) : 'Sin serie anterior'}">${prev? kgTxt(prev.kg)+'×'+prev.reps : '—'}</button>
+          <input type="text" inputmode="decimal" autocomplete="off" placeholder="${prev? kgTxt(prev.kg):'kg'}" step="0.5" min="0" value="${esc(s.kg??'')}"
                  aria-label="Kg serie ${j+1}" oninput="setVal(${i},${j},'kg',this.value)">
-          <span style="color:var(--muted)" aria-hidden="true">×</span>
-          <input type="number" inputmode="numeric" placeholder="${prev? prev.reps:'reps'}" step="1" min="0" value="${s.reps}"
+          <input type="number" inputmode="numeric" placeholder="${prev? prev.reps:'reps'}" step="1" min="0" value="${esc(s.reps??'')}"
                  aria-label="Reps serie ${j+1}" oninput="setVal(${i},${j},'reps',this.value)">
-          <select class="rpe-sel" onchange="setVal(${i},${j},'rpe',this.value)" title="RPE de esta serie" aria-label="RPE serie ${j+1}">
+          <select onchange="setVal(${i},${j},'rpe',this.value)" title="RPE de esta serie" aria-label="RPE serie ${j+1}">
             <option value="">RPE</option>
             ${[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>
               `<option value="${v}" ${String(s.rpe)===String(v)?'selected':''}>${v}</option>`).join('')}
           </select>
+          <button class="chk" onclick="marcarSerie(${i},${j})" aria-pressed="${s.done?'true':'false'}"
+                  aria-label="${s.done? 'Desmarcar serie '+(j+1) : 'Marcar serie '+(j+1)+' hecha'+(prev? ' (si está vacía usa lo de la vez anterior)':'')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
           <span class="eq" id="eq-${i}-${j}"></span>
-          <button class="x" onclick="rmSerie(${i},${j})" title="Eliminar serie" aria-label="Eliminar serie ${j+1} de ${esc(e.name)}">✕</button>
+          <button class="x rm" onclick="rmSerie(${i},${j})" title="Eliminar serie" aria-label="Eliminar serie ${j+1} de ${esc(e.name)}">✕</button>
         </div>`;
       }).join('');
+      const hayVacias = e.last && e.sets.some((s,j)=>!s.done && e.last.sets[j] && (!s.kg||!s.reps));
+      const btnRepetir = hayVacias
+        ? `<button class="btn-repetir" onclick="repetirSemana(${i})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></svg>Igual que la vez anterior</button>`
+        : '';
+      const cabecera = `<div class="set-head"><span>#</span><span>Anterior</span><span>Kg</span><span>Reps</span><span>RPE</span><span></span></div>`;
       const rango=`<span class="rango-badge">objetivo ${e.min||8}-${e.max||12} reps</span>`;
       const intenPrev = (e.last && e.last.inten)
         ? ' ⚡'+e.last.inten.type+': '+e.last.inten.items.map(it=>
@@ -1622,6 +1785,8 @@ function renderDraft(rebuild=true){
           </span>
         </div>
         ${lastLine}
+        ${btnRepetir}
+        ${cabecera}
         ${series}
         <button class="btn ghost small" onclick="addSerie(${i})">+ serie</button>
         ${bloqueInten(e,i)}`;
@@ -2171,25 +2336,44 @@ function drawLine(id, values, color){
 }
 
 /* ================= HERRAMIENTAS DE ENTRENAMIENTO ================= */
-let timerInt=null, timerFin=0;
-function startTimer(seg){
+let timerInt=null, timerFin=0, timerTotal=0;
+/* el último descanso elegido se recuerda y es el que arranca al marcar una serie */
+let descansoSeg=120;
+try{ descansoSeg=Number(localStorage.getItem(KEY+'-descanso'))||120; }catch(e){}
+function startTimer(seg, recordar=true){
   clearInterval(timerInt);
+  if(recordar){ descansoSeg=seg; try{ localStorage.setItem(KEY+'-descanso', String(seg)); }catch(e){} }
+  timerTotal=seg;
   timerFin=Date.now()+seg*1000;
+  document.body.classList.add('resting');
   tickTimer();
   timerInt=setInterval(tickTimer,250);
+}
+function ajustarTimer(delta){
+  if(!timerInt) return;
+  timerFin=Math.max(Date.now(), timerFin+delta*1000);
+  const r=Math.round((timerFin-Date.now())/1000);
+  if(r>timerTotal) timerTotal=r;
+  tickTimer();
 }
 function tickTimer(){
   const disp=document.getElementById('timer-disp');
   const r=Math.max(0, Math.round((timerFin-Date.now())/1000));
-  disp.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+  const txt=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+  disp.textContent=txt;
+  const rt=document.getElementById('rb-time'); if(rt) rt.textContent=txt;
+  const rf=document.getElementById('rb-fill');
+  if(rf) rf.style.width=(timerTotal? Math.round(r/timerTotal*100):0)+'%';
   if(r<=0){
     clearInterval(timerInt); timerInt=null;
+    document.body.classList.remove('resting');
     if(navigator.vibrate) navigator.vibrate([250,120,250,120,400]);
     toast('⏱️ ¡Descanso terminado, a la siguiente serie!');
   }
 }
 function stopTimer(){
   clearInterval(timerInt); timerInt=null;
+  document.body.classList.remove('resting');
   const disp=document.getElementById('timer-disp');
   if(disp) disp.textContent='–:––';
 }
@@ -2391,8 +2575,10 @@ function renderVolumen(){
     if(n<mev){ estado='bajo MEV'; color='var(--warn)'; }
     else if(n>mrv){ estado='sobre MRV'; color='var(--down)'; }
     else { estado='en rango'; color='var(--up)'; }
-    const pct=Math.min(100, Math.round(n/mrv*100));
-    const pctMev=Math.round(mev/mrv*100);
+    if(n>mrv) color='var(--down)'; else if(n>=mev) color='var(--accent)';
+    const tope=Math.max(mrv*1.2, n);
+    const pct=Math.round(n/tope*100);
+    const bandL=Math.round(mev/tope*100), bandW=Math.round((mrv-mev)/tope*100);
     return `<div style="padding:9px 0;border-bottom:1px solid var(--line-soft)">
       <div style="display:flex;align-items:baseline;gap:8px">
         <span style="flex:1;font-weight:700;font-size:.88rem">${nombre}</span>
@@ -2400,11 +2586,11 @@ function renderVolumen(){
         <span class="delta ${d>0?'up':(d<0?'down':'flat')}" style="font-size:.7rem">${
           d===0? '=' : (d>0?'+':'')+d}</span>
       </div>
-      <div class="pbar" style="position:relative">
-        <div class="pfill" style="width:${pct}%;background:${color}"></div>
-        <div style="position:absolute;left:${pctMev}%;top:-2px;bottom:-2px;width:1px;background:var(--text-dim);opacity:.5"></div>
+      <div class="vol-track">
+        <div class="vol-band" style="left:${bandL}%;width:${bandW}%"></div>
+        <div class="vol-fill" style="width:${pct}%;background:${color}"></div>
       </div>
-      <div class="sub" style="margin-top:3px;font-size:.68rem;color:${color}">${estado} · MEV ${mev} · MRV ${mrv}</div>
+      <div class="sub" style="margin-top:4px;font-size:.7rem;color:${n<mev? 'var(--warn)':(n>mrv? 'var(--down)':'var(--muted)')}">${estado} · zona MEV ${mev}–MRV ${mrv}</div>
     </div>`;
   }).join('');
 }
@@ -3453,10 +3639,24 @@ async function cargarAlumnos(asignadas){
     const ahora={}, antes={};
     (stats||[]).forEach(s=>{ (s.week_start===wk? ahora:antes)[s.user_id]=s; });
     cont.className='';
-    cont.innerHTML=(profs||[]).map(p=>{
+    const iniciales=n=>String(n||'?').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/g,' ').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'?';
+    const revisar=[];
+    (profs||[]).forEach(p=>{
+      const a=ahora[p.id];
+      if(!a) return;
+      const m=[];
+      if(a.rpe!=null && a.rpe>=9) m.push('RPE '+fmt1(a.rpe));
+      if(a.adherencia!=null && a.adherencia<70) m.push('adherencia baja');
+      if(!a.sesiones) m.push('sin entrenar esta semana');
+      if(m.length) revisar.push(`<b>${esc(p.username)}</b>: ${m.join(', ')}`);
+    });
+    const caja = revisar.length? `<div class="alerta-box">Para revisar · ${revisar.join(' · ')}</div>` : '';
+    cont.innerHTML=caja+(profs||[]).map(p=>{
       const a=ahora[p.id], b=antes[p.id];
-      if(!a) return `<div class="chip"><span><strong>${esc(p.username)}</strong>
-        <span style="color:var(--muted);font-size:.75rem"> · sin datos esta semana</span></span></div>`;
+      if(!a) return `<div style="display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line-soft)">
+        <span class="avatar" aria-hidden="true">${esc(iniciales(p.username))}</span>
+        <span style="flex:1;min-width:0"><strong>${esc(p.username)}</strong>
+        <span style="display:block;color:var(--muted);font-size:.75rem">sin datos esta semana</span></span></div>`;
       const dPeso=(a.peso!=null && b && b.peso!=null)? a.peso-b.peso : null;
       const series=a.series||{};
       const detalle=MUSCULOS.filter(([k])=>series[k])
@@ -3466,11 +3666,14 @@ async function cargarAlumnos(asignadas){
       if(a.adherencia!=null && a.adherencia<70) alerta.push('adherencia baja');
       if(!a.sesiones) alerta.push('sin entrenar');
       return `
-      <details style="border:1px solid var(--line-soft);border-radius:var(--r);padding:0 11px;margin-bottom:8px">
-        <summary style="display:flex;align-items:center;gap:8px">
-          <span style="flex:1"><strong>${esc(p.username)}</strong>
-            ${alerta.length? `<span class="inten-badge" style="margin-left:6px">${alerta[0]}</span>`:''}</span>
-          <span class="num" style="font-size:.8rem;color:var(--text-dim)">${esc(a.sesiones)} ses</span>
+      <details style="border-bottom:1px solid var(--line-soft);padding:0 4px">
+        <summary style="display:flex;align-items:center;gap:12px;padding:10px 0">
+          <span class="avatar" aria-hidden="true">${esc(iniciales(p.username))}</span>
+          <span style="flex:1;min-width:0"><strong style="font-size:.95rem">${esc(p.username)}</strong>
+            <span style="display:block;font-size:.74rem;color:var(--muted);font-weight:400">${esc(a.sesiones||0)} ses · ${fmt(a.ton||0)} kg</span></span>
+          <span style="text-align:right;flex:none">
+            <span class="num" style="display:block;font-size:.95rem;font-weight:700;color:${a.adherencia!=null&&a.adherencia<70? 'var(--warn)':'var(--text)'}">${a.adherencia!=null? Math.round(a.adherencia)+' %':'–'}</span>
+            <span style="display:block;font-size:.68rem;color:${alerta.length? 'var(--warn)':'var(--muted)'};font-weight:600">${alerta.length? alerta[0]:'al día'}</span></span>
         </summary>
         <div style="padding-bottom:10px">
           <div class="list-item"><span class="l">Entrenamientos</span><span class="r">${esc(a.sesiones)}</span></div>
